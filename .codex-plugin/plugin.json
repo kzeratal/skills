@@ -1,0 +1,7 @@
+{
+  "name": "skills",
+  "version": "0.1.0",
+  "author": { "name": "kzeratal" },
+  "description": "Agent skills for delivering code and maintaining reusable workflows.",
+  "skills": ["./skills/flow/", "./skills/utility/"]
+}
