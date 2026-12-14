@@ -5,7 +5,7 @@ Agent skills for delivering code and maintaining reusable workflows. One plugin 
 | Group | Skills |
 | --- | --- |
 | [Flow](skills/flow/) | `harbinger`, `cartographer`, `artificer`, `inquisitor` |
-| [Utility](skills/utility/) | `seal`, `sharpen`, `reflect` |
+| [Utility](skills/utility/) | `brainstorm`, `seal`, `sharpen`, `reflect` |
 
 ## Install
 
