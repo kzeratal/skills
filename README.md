@@ -38,7 +38,7 @@ Alternatively, after adding the marketplace, open the desktop Plugins Directory,
 
 To try a local checkout instead, pass its absolute path in place of `kzeratal/skills` when adding the marketplace.
 
-Loading a skill does not guarantee its workflow can run. For example, `harbinger` and `cartographer` require an independent read-only reviewer, and `inquisitor` requires the exact commit and its focused check evidence. Remove any previous manual installation of these skills before installing the plugin to avoid duplicate entries.
+Loading a skill does not guarantee its workflow can run. For example, `harbinger` and `cartographer` require an independent read-only reviewer. `inquisitor` needs an isolated task changeset or an exact single-parent commit, plus check evidence for that state or a way to reproduce it. Remove any previous manual installation of these skills before installing the plugin to avoid duplicate entries.
 
 ## License
 

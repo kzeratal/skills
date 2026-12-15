@@ -1,31 +1,34 @@
 ---
 name: artificer
 description: |
-  Implement one Cartographer Rn.md with RED → GREEN. Pause on request for case
+  Implement one Cartographer task with RED → GREEN. Pause on request for case
   approval before writing tests or test review after RED.
 ---
 
 ## Establish Scope
 
-Read the selected `Rn.md`, approved spec, and cited binding sources. Use the
-handoff and user selection to resolve the target worktree. Record its starting
-revision and existing changes; recognize handed-off test diffs on resumption.
-Block before editing on missing prerequisite commits, conflicting contracts,
-or unexpected overlap. Implement only the selected Rn.
+Read the selected task handoff, approved spec and cited binding sources.
+Resolve the target worktree. Verify prerequisite tasks are complete from their
+outputs and check evidence, committed or not. Implement only the selected task.
+Block on missing prerequisites, conflicting contracts or unexpected overlap.
+
+Before editing, capture a reproducible baseline: starting revision plus any
+prerequisite changes. Distinguish unrelated edits, including untracked files.
+On resumption use the original baseline and recognize handed-off test changes.
 
 ## Design the Tests
 
 Read [Test Quality](references/test-quality.md) before choosing or reviewing
-cases. Map each `Success:` criterion and at-risk preservation rule to an
-existing check or new case. Use Commit Scope, Required Decisions, and
-Verification as constraints; Implementation Notes are not test assertions.
+cases. Map the task's assigned clauses, preservation rules and any integration
+it owns to existing checks or new cases. Task Scope, Required Decisions and
+Verification bind; Implementation Notes are not test assertions.
 
 ## Optional Case Approval
 
 On request, show each case's criterion, input/action, and exact expected result.
 Wait for approval before editing; ask about cases, not open implementation
 choices. For a new session, hand over approved cases, spec and handoff paths,
-worktree, and starting revision. Do not repeat approval or require a new plan.
+worktree and baseline. Do not repeat approval or require a new plan.
 
 ## RED → GREEN
 
@@ -39,9 +42,13 @@ worktree, and starting revision. Do not repeat approval or require a new plan.
    test diff before editing production.
 3. **GREEN:** Make the smallest in-scope production change without weakening
    approved tests. Stop if a case is wrong or conflicts with the spec. Rerun
-   handoff and affected-caller checks with prerequisites present, not later work.
+   focused and affected-caller checks on the isolated task result. For assigned
+   integration checks, exercise the real producer-to-consumer path. Distinguish
+   declared intermediate failures from regressions; never claim integration
+   passed on local results alone.
 
-Keep tests and implementation in one Rn changeset. Commit via `seal` only if
-authorized; otherwise leave it commit-ready. Report scope, RED/GREEN results,
-tested revision or changeset, unrelated overlays, and commit ID if created.
-Preserve unrelated changes; do not push or merge.
+Hand off the task ID, baseline and exact task-only delta (including tests and
+new files) as a reproducible patch or snapshot pair. Report RED/GREEN commands
+and results for that state, unrelated overlays and remaining integration owners.
+Preserve unrelated changes. Commit via `seal` only if authorized; report its ID
+if created. Do not push or merge.

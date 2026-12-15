@@ -7,15 +7,19 @@
 
 _State the outcome and why it matters in one or two sentences._
 
-## Implementation Handoffs
+## Task Index
 
-_Select by ID. Start only after its prerequisites are present._
+_List tasks in dependency order. Select by task ID._
 
-- [R1 — `<short name>`](design/R1.md) — **Depends on:** `<Rn IDs or None>`
+| Task | Approved clauses | Review question | Depends on |
+| --- | --- | --- | --- |
+| [T1 — <name>](design/T1.md) | <Rn and clauses> | <single question> | <task IDs or None> |
 
-## Merge Groups
+## Integration
 
-_Use a heading per group. List the Rn IDs that must land together and why, or write `None.`_
+_For each cross-task contract, list producer and consumer task IDs, any release
+restriction, the task that resolves it and the end-to-end check owner.
+Write `None.` if all checks are local._
 
 ## Compatibility & Interface Impact
 
