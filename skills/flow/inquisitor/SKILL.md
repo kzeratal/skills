@@ -33,6 +33,9 @@ Tests are evidence, not scope. Require focused and assigned integration results
 for the exact reviewed state, or rerun missing checks in a disposable copy of
 that state. Later work or unrelated overlays cannot supply proof.
 
+On re-review, verify prior blocking findings first using their reproducers or
+checks, then independently review the revised changeset against both contracts.
+
 ## Report
 
 Identify the task or requirement IDs, exact changeset or commit and one verdict:
@@ -40,7 +43,11 @@ Identify the task or requirement IDs, exact changeset or commit and one verdict:
 - `PASS`: No violations and required checks passed for this scope. Name any
   pending integration; a task pass does not clear it.
 - `CHANGES REQUIRED`: For each missing behavior, extra change, or broken decision,
-  cite the governing clause and diff, code, or check evidence.
+  cite the governing clause and diff, code, or check evidence. If an extra probe
+  establishes a blocker, include a runnable probe or complete reproduction
+  steps, the command, and expected versus observed results. Include a baseline
+  comparison for a preservation regression when available. Do not rely on a
+  temporary path alone.
 - `BLOCKED`: Name the unresolved input, conflict, or verification gap.
 
 Separate non-blocking suggestions from the verdict.
