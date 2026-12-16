@@ -2,8 +2,9 @@
 name: cartographer
 description: |
   Turn an approved spec into a codebase-grounded design index and selectable
-  tasks, each answering one review question. Route unapproved requirements
-  to `harbinger`. Do not modify the spec or code.
+  tasks ready for local implementation and verification, each answering one
+  review question. Route unapproved requirements to `harbinger`. Do not modify
+  the spec or code.
 ---
 
 ## 1. Confirm the inputs
@@ -42,7 +43,19 @@ commit and merge plans determine the split.
   producer to consumer once both are ready. Prefer an existing task. Local
   checks alone cannot establish integration.
 
-## 4. Write the design
+## 4. Resolve the design before handoff
+
+For each task, walk the current path with prerequisites in place. Choose where
+responsibility lives, what changes at each boundary and how success and failure
+reach the caller. Ground each choice in the spec and repo. Resolve engineering
+tradeoffs here. If a necessary decision remains open, name it and block handoff.
+
+Leave only local choices that preserve the design, such as helper names or
+equivalent control flow. For example, “handle a failed refresh” still leaves
+a policy open. “On timeout, keep the cached value, return the timeout to the
+caller and skip the write” fixes the policy while leaving the code local.
+
+## 5. Write the design
 
 In the starting directory, write the [index](references/design-doc-template.md)
 to `design.md` and one [handoff](references/task-handoff-template.md) per task
@@ -50,7 +63,12 @@ to `design/Tn.md`. If either path belongs to another feature, use a free shared
 stem such as `logo-design.md` and `logo-design/T1.md`. Link index and handoffs
 both ways with relative paths.
 
-## 5. Verify independently
+Put binding changes in Task Scope and Required Decisions. Define shared
+contracts once in the index and link directly to them from each affected
+handoff. A selected task must be usable without the planning conversation
+or reading unrelated tasks.
+
+## 6. Verify independently
 
 Give a read-only reviewer only the following checks and the paths to the spec,
 index, map, target repo and handoff template. If independent review is unavailable,
@@ -58,9 +76,14 @@ report `BLOCKED`; do not self-approve.
 
 1. **Reviewability:** Flag bundled independent decisions, unjustified coupling
    and fragments with no meaningful check of their own.
-2. **Coverage:** Trace every `Success:`, observable constraint and preservation
+2. **Executability:** Start from each handoff, its cited sources and the repo
+   with prerequisites. Walk one owned case and each distinct failure policy
+   from edit points to observable checks. Flag any missing step or design
+   choice you had to invent. If two materially different behaviors or contracts
+   would pass, show the ambiguity. Allow equivalent local implementations.
+3. **Coverage:** Trace every `Success:`, observable constraint and preservation
    rule to checks. Flag broken links, extra scope and unsourced decisions.
-3. **Fidelity:** Verify paths, symbols and contracts against the repo and map.
+4. **Fidelity:** Verify paths, symbols and contracts against the repo and map.
    Check index and handoffs agree, dependencies exist and are necessary and
    acyclic, and no focused check needs later work. Verify each unsafe state has
    a resolution and each cross-task contract has an integration check owner.

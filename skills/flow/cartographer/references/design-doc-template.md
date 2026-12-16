@@ -17,8 +17,10 @@ _List tasks in dependency order. Select by task ID._
 
 ## Integration
 
-_For each cross-task contract, list producer and consumer task IDs, any release
-restriction, the task that resolves it and the end-to-end check owner.
+_Give each cross-task contract a linkable heading. Identify producer and consumer
+tasks and symbols, the data or interface they share, and applicable ordering,
+ownership and failure rules. Name the end-to-end check owner and any release
+restriction with its resolving task.
 Write `None.` if all checks are local._
 
 ## Compatibility & Interface Impact
@@ -27,7 +29,7 @@ Write `None.` if all checks are local._
 
 ## Resolved Decisions
 
-_Use a heading per decision. State the agreed choice and its consequence, or write `None.`_
+_Use a heading per decision. Cite the basis for each choice and explain its consequence, or write `None.`_
 
 ## `<Name shared design context by topic>`
 
