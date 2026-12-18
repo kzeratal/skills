@@ -1,8 +1,17 @@
 ---
 name: sharpen
-description: Update an existing Agent Skill to meet user requirements, then prune instructions that do not improve agent behavior. Use when asked to revise or sharpen a skill, or to trim an existing skill without changing its behavior.
+description: Revise or trim an existing Agent Skill to meet given requirements. Not for proposing lessons from a session.
 ---
 
-1. **Apply the requirement.** Read the canonical `SKILL.md`, relevant references, and examples or failures. For prune-only requests, preserve intended behavior. Ask one question at a time with a recommendation only when evidence cannot settle a material choice.
-2. **Prune for the model that runs the skill.** Merge overlapping instructions into one concise rule per behavior. Cut obsolete text and redundant examples. Preserve triggers, actions, and verification. If the runtime model has missed a condition, keep it explicit even if the editor finds it obvious.
-3. **Verify after pruning.** Check the requested behavior and a nearby case that should stay unchanged. Replay relevant failures on the target model and effort when available. Run the repository's targeted check if present. Distinguish live results from walkthroughs.
+1. Read the canonical `SKILL.md`, relevant references and examples or failures.
+   If only installed copies or caches are available, request the source. State
+   the requested edit scope and what must stay unchanged through pruning, then
+   change only that scope. If evidence leaves a material choice open, ask about
+   that choice alone and recommend an option.
+2. Prune for the runtime model and effort. Merge overlapping rules; cut obsolete
+   text and redundant examples. Preserve preferences, triggers, actions and
+   verification, especially conditions the model has missed. For trim-only work
+   keep behavior unchanged.
+3. Check the requested behavior and a nearby unchanged case. Run targeted repo
+   checks if present; replay relevant failures on the target model and effort
+   when available. Separate live results, walkthroughs and unverified gaps.
