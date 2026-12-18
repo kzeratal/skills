@@ -1,68 +1,52 @@
 ---
 name: harbinger
-description: Clarify vague requirements through targeted Q&A and turn them into an explicit spec before design.
+description: Clarify requirements for a pre-design spec or revise its scope or acceptance criteria. Not open-ended advice or design from an approved spec.
 ---
 
-# Scope
+## Clarify what, not how
 
-Clarify **what the user wants**, not how to build it.
-Never read, search, or explore code.
+Never explore, search or read code. Restate the request and list material gaps.
+Check each requirement for **actor/permissions, trigger, input limits and
+validation, affected users/products, supported consumers, failures and edge
+cases (including removal), and observable success**. Include other dimensions
+that change scope or acceptance.
 
-# Clarification Dimensions
+Ask scope first, one question at a time with 2–4 concrete options via the
+question interface or conversation. Skip known or irrelevant points. Never
+guess a material gap: get an answer or explicit confirmation of an assumption.
+Stop when remaining gaps affect neither scope nor acceptance.
 
-For each requirement, surface any unspecified dimension that would change its
-scope or acceptance criteria, including but not limited to:
+## Draft and verify
 
-- **Actor** — who performs the action; which roles/permissions
-- **Trigger** — when/where the behavior happens
-- **Input constraints** — accepted formats, size limits, quantity, validation
-- **Affected scope** — which pages/products/users see the effect; blast radius
-- **Capability boundary** — support only the named use case, or support other consumers too?
-- **Behavior on failure/edge** — invalid input, conflicts, empty states, removal/rollback
-- **Success criteria** — how the user knows the requirement is met
+Draft an English spec in a temporary file using the [template](references/spec-template.md).
+Describe the release plainly. Give each requirement an observable Success and
+its confirmed boundaries. Include Key Decisions only for choices ruling out
+material alternatives; cite affected IDs. List only confirmed exclusions or
+`None.` under Out of Scope. Only immaterial gaps belong in Open Questions.
 
-Example: "Product A should support custom logo upload on page X" is missing actor (who can upload), affected scope (where the logo appears), input constraints (formats, max size), and edge behavior (replace/remove existing logo).
+Before approval, pass both gates:
 
-# Questioning Rules
+1. Run `bash scripts/validate-spec.sh <draft>` from this skill's directory
+   with the absolute draft path. Fix format errors and rerun until exit 0.
+2. Give an independent read-only reviewer **only** the draft path, dimensions
+   above and these checks, not conversation history:
+   - Flag material dimensions missing from a requirement and its assumptions,
+     scope or acceptance changes hidden in Open Questions, and contradictions
+     between requirements or assumptions.
+   - Name materially different outcomes and cite the requirement excluding one.
+     If both fit, flag the unresolved choice.
 
-1. Ask via the available question interface (or directly in conversation), one question at a time with 2–4 concrete options.
-2. Ask scope-affecting questions first. Skip dimensions the user already answered or that don't apply.
-3. Never fill a gap by guessing. A gap is either: asked and answered, recorded as an explicit assumption the user confirmed, or listed as an open question.
-4. Stop asking when remaining gaps no longer change scope or acceptance.
+If either gate is unavailable, report `BLOCKED`; never self-approve. Repair
+omissions from prior answers, since downstream reads only the file. Ask about
+remaining material choices, record answers in affected requirements and repeat
+verification.
 
-# Workflow
+## Request approval
 
-1. Restate the requirement as understood; list the unclear dimensions.
-2. Ask questions per the rules above.
-3. Draft the spec in a temp file using `references/spec-template.md`.
-4. Run both validation checks before asking for approval. In the user's language, present the description and any Key Decisions before the detailed requirements.
-5. On approval, save the English spec as `spec.md` in the directory where the
-   workflow started. If that name belongs to another feature, use an unused
-   feature-specific filename there. Report the absolute path for `cartographer`.
-
-# Spec Writing Rules
-
-- Describe the release outcome in plain language. Give each requirement an observable acceptance criterion.
-- State user-confirmed boundaries in the affected requirements. Summarize only choices that rule out materially different outcomes under Key Decisions, citing the affected requirement IDs. Omit the section if none qualify.
-- Under Out of Scope, list only confirmed exclusions, or write `None.`. Reserve Open Questions for gaps that do not change scope or acceptance.
-
-# Spec Validation
-
-**Format contract** — run `scripts/validate-spec.sh <draft>` relative to this
-skill's directory. Fix failures and rerun until it exits 0. `cartographer`
-runs the same check on intake.
-
-**Semantic review** — the script cannot judge these. Ask an independent
-read-only reviewer to evaluate the draft with only the draft file path, the
-Clarification Dimensions list above, and these checks — no conversation
-history. If independent review is unavailable, report that verification is
-blocked; do not substitute self-review or claim the spec is approved:
-
-1. For each requirement, is any scope-affecting dimension neither covered in
-   its details nor by an Assumption? (A gap closed in conversation but absent
-   from the file is still a gap — downstream reads only the file.)
-2. Do any Open Questions actually change scope or acceptance?
-3. Does any requirement contradict another requirement or an assumption?
-4. Test the wording against materially different outcomes. Name the alternatives and cite the requirement that excludes one, or flag the choice as unresolved if both fit.
-
-Fix omissions using answers the user already gave. Ask the user to resolve any remaining choice that changes scope or acceptance before seeking approval. Record the answer in the affected requirements and recheck them.
+Present the description and any Key Decisions before details in the user's
+language. Only on approval save the English `spec.md` in the starting directory.
+Avoid collisions with other features by choosing an unused feature-specific
+filename there. To revise, draft from the existing spec, ask only about affected
+requirements, pass both gates and on approval overwrite that same file.
+Hand `cartographer` the actual absolute path, never a placeholder. Before
+saving, never present the path as an existing file.
