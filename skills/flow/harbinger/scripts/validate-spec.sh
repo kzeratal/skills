@@ -6,19 +6,15 @@
 set -u
 
 spec="${1:?usage: validate-spec.sh <spec.md>}"
-fail=0
-err() { echo "FAIL: $1"; fail=1; }
-
 [[ -f "$spec" ]] || { echo "FAIL: file not found: $spec"; exit 1; }
 
-grep -qE '^Target repo: *[^<[:space:]]' "$spec" \
-  || err "'Target repo:' header missing or still a placeholder"
-
-for sec in 'Requirements' 'Out of Scope' 'Assumptions' 'Open Questions'; do
-  grep -qE "^## ${sec}\$" "$spec" || err "missing section: ## ${sec}"
-done
-
 awk '
+  BEGIN {
+    required[1] = "Requirements"
+    required[2] = "Out of Scope"
+    required[3] = "Assumptions"
+    required[4] = "Open Questions"
+  }
   function error(message) {
     print "FAIL: " message
     failed = 1
@@ -36,6 +32,9 @@ awk '
     has_success = 0
   }
 
+  { sub(/\r$/, "") }
+  /^Target repo:[[:blank:]]*[^<[:space:]]/ { target = 1 }
+  /^## / { sections[substr($0, 4)] = 1 }
   /^## Requirements$/ { finish_requirement(); in_requirements = 1; next }
   /^##?[[:blank:]]/   { finish_requirement(); in_requirements = 0; next }
   !in_requirements     { next }
@@ -46,12 +45,12 @@ awk '
 
   END {
     finish_requirement()
+    if (!target) error("\047Target repo:\047 header missing or still a placeholder")
+    for (i = 1; i <= 4; i++)
+      if (!(required[i] in sections)) error("missing section: ## " required[i])
     if (!count) error("no requirement IDs found under Requirements (expected ### R1 — ...)")
-    exit failed
+    if (failed) exit 1
   }
-' "$spec" || fail=1
+' < "$spec" || exit 1
 
-if [[ $fail -eq 0 ]]; then
-  echo "OK: $spec passes the format contract"
-fi
-exit $fail
+echo "OK: $spec passes the format contract"
