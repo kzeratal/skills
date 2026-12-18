@@ -1,9 +1,10 @@
 ---
 name: inquisitor
 description: |
-  Review an isolated task changeset or one exact commit against the approved
-  spec and Cartographer handoffs. Find missing behavior, extra scope and
-  violations of binding decisions.
+  Review an isolated task changeset or one exact single-parent commit against
+  the approved spec and Cartographer handoffs. Find missing behavior, extra
+  scope and violations of binding decisions. Not general code review or
+  implementation.
 ---
 
 ## Set the Review Boundary
@@ -24,30 +25,32 @@ an unreproducible boundary. Do not silently narrow or change modes.
 
 ## Check the Two Contracts
 
+On re-review, verify prior blocking findings first using their reproducers or
+checks, then independently review the revised changeset against both contracts.
+
 - **Spec:** Verify the assigned clauses, including `Success:` and preservation,
   even if tests pass. Do not require work explicitly assigned to later tasks.
-- **Handoff:** Answer each review question. Check scope, sourced decisions and
-  declared intermediate state. Equivalent implementation steps are allowed.
+- **Handoff:** Answer each review question against Task Scope, Required
+  Decisions and Verification. Check sourced decisions and declared
+  intermediate state. Equivalent implementation steps are allowed; violations
+  of binding decisions are not.
 
 Tests are evidence, not scope. Require focused and assigned integration results
 for the exact reviewed state, or rerun missing checks in a disposable copy of
 that state. Later work or unrelated overlays cannot supply proof.
 
-On re-review, verify prior blocking findings first using their reproducers or
-checks, then independently review the revised changeset against both contracts.
-
 ## Report
 
 Identify the task or requirement IDs, exact changeset or commit and one verdict:
 
-- `PASS`: No violations and required checks passed for this scope. Name any
-  pending integration; a task pass does not clear it.
+- `BLOCKED`: Name the unresolved input, conflict, or verification gap.
 - `CHANGES REQUIRED`: For each missing behavior, extra change, or broken decision,
   cite the governing clause and diff, code, or check evidence. If an extra probe
   establishes a blocker, include a runnable probe or complete reproduction
   steps, the command, and expected versus observed results. Include a baseline
   comparison for a preservation regression when available. Do not rely on a
   temporary path alone.
-- `BLOCKED`: Name the unresolved input, conflict, or verification gap.
+- `PASS`: No violations and required checks passed for this scope. Name any
+  pending integration; a task pass does not clear it.
 
 Separate non-blocking suggestions from the verdict.
