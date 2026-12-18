@@ -1,13 +1,12 @@
 # History amendment
 
-Use this procedure for an older target or multiple targets after completing the purpose-first mapping in SKILL.md.
+Continue here after the mapping and merge check in the amendment preflight.
 
 ## Preflight — before any fixup
 
-1. Inspect the entire rewrite range, including all targets and commits to replay. If it contains a merge, stop: ordinary rebase would flatten history. Ask whether to create a new commit or handle merge history separately.
-2. Confirm the selected changes alone can leave the index and worktree clean for rebase. If unrelated staged, unstaged, or untracked state would obstruct it, preserve everything and ask how to proceed. Never auto-stash or write partial fixups before this check.
-3. Retain the recorded starting branch tip, original target hashes/messages, and index/worktree state. Record every fixup hash as created, including its replacement hash when a temporary message is amended.
-4. If replacing a message, check amend-fixup support with `git commit -h`; stop and report the Git version prerequisite if unsupported. Validate every replacement final message under SKILL.md's Message rules before creating any fixup.
+1. Confirm selected changes alone can leave the index and worktree clean for rebase. If unrelated staged, unstaged or untracked state would obstruct it, preserve everything and ask how to proceed. Never auto-stash or write partial fixups before this check.
+2. Retain the recorded tip, original target hashes/messages and index/worktree state. Record every fixup hash as created, including its replacement hash when a temporary message is amended.
+3. For replacement messages, check amend-fixup support with `git commit -h`; stop and report the Git version prerequisite if unsupported. Validate every replacement final message under the skill's message rules before creating any fixup.
 
 ## Execute
 
@@ -22,11 +21,7 @@ After all groups have fixups, run:
 GIT_SEQUENCE_EDITOR=true git rebase -i --autosquash <earliest-target-parent>
 ```
 
-If the earliest target is the root, use:
-
-```sh
-GIT_SEQUENCE_EDITOR=true git rebase -i --autosquash --root
-```
+If the earliest target is the root, replace `<earliest-target-parent>` with `--root`.
 
 Preserve target and replayed messages verbatim unless replacement was explicitly requested. Finish only when every mapped patch is absorbed at its target and no fixups remain; use SKILL.md's Report checks.
 
