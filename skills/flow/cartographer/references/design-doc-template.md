@@ -2,6 +2,7 @@
 
 - **Spec:** `<absolute path to the approved spec>`
 - **Target repo:** `<absolute path>`
+- **Review map:** [review map](design/review-map.md)
 
 ## Goal
 
