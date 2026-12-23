@@ -26,7 +26,7 @@ Success: Expired invites return 410.
 class Contracts(unittest.TestCase):
     def test_marketplace_discovery(self):
         expected = {'harbinger', 'cartographer', 'artificer', 'inquisitor',
-                    'brainstorm', 'seal', 'reflect', 'sharpen'}
+                    'brainstorm', 'seal', 'reflect', 'sharpen', 'pathfinder'}
         for client, market in [('claude', '.claude-plugin'), ('codex', '.agents/plugins')]:
             with self.subTest(client=client):
                 catalog = json.loads((ROOT / market / 'marketplace.json').read_text())
