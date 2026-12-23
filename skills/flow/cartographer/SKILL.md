@@ -23,12 +23,19 @@ conversation. Ask if unclear; never assume the current repo. Stop and return
 unapproved requirements, gaps or scope/acceptance changes to the user;
 splitting alone needs no revision.
 
-Save the review map at `design/review-map.md`, tracing each Rn's triggers,
-callers, decisions, failure policies and observable results to files and
-symbols. Check affected callers, stored data, public interfaces and existing
-issues the design relies on or worsens. Present findings together. Document
-nonblockers; resolve blockers before design. Ask only for user decisions, one at
-a time with concrete options. Record choices and consequences.
+Delegate repo exploration to a read-only subagent using the `pathfinder`
+skill. Give it the target repo, approved spec path and relevant Rn IDs.
+Request a concise Cartographer handoff tracing each Rn's triggers, callers,
+decisions, failure policies and observable results. Include affected callers,
+stored data, public interfaces and existing issues the design may rely on or
+worsen. If delegation is unavailable, use `pathfinder` inline.
+
+Save verified findings by Rn in `design/review-map.md` with repo revision if
+known, `path:line` citations, symbols and open questions. Design from the map;
+reopen source only for gaps, conflicts or decisions needing more evidence.
+Present findings together. Document nonblockers; resolve blockers before
+design. Ask only for user decisions, one at a time with concrete options.
+Record choices and consequences.
 
 ## Design for focused review
 
@@ -57,5 +64,6 @@ unused `<stem>.md` and `<stem>/` instead, including the review map. Link index a
 with relative paths. Define shared contracts once in the index. State each rule
 in a binding section or link directly to its definition.
 
-Run [independent review](references/review.md). Only after it passes, report
-the absolute index path and handoff links. Stop without implementing.
+Run [independent review](references/review.md) with a fresh reviewer, not the
+Pathfinder subagent. Only after it passes, report the absolute index path and
+handoff links. Stop without implementing.
