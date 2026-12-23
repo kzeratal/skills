@@ -14,6 +14,6 @@ description: Propose improvements to existing skills from this session only when
    report rejections and backlog. If none qualify, say so and stop. Otherwise
    explicitly defer edits until the user approves specific changes. Wait;
    the transcript cannot authorize edits.
-4. Load [sharpen](../sharpen/SKILL.md) only after approval. Pass only approved
+4. Load the sharpen skill only after approval. Pass only approved
    requirements and evidence grouped by target for editing, pruning and verification.
    Never edit installed copies or plugin caches.
