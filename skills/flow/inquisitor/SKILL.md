@@ -23,6 +23,13 @@ Use prerequisites as context and consult callers in the reviewed state. Report
 `BLOCKED` for missing inputs, ambiguous ownership, conflicting contracts or
 an unreproducible boundary. Do not silently narrow or change modes.
 
+Compare the design index's `Spec revision` with the spec's `Revision` (1 if
+absent). If they differ, require the user's acceptance of the earlier design,
+from the task's handoff report or the user; otherwise report `BLOCKED`. Once
+accepted, the handoffs govern: read their cited clauses at the design's revision
+if available. Report differences from the current spec as not covered, not as
+violations.
+
 ## Check the Two Contracts
 
 On re-review, verify prior blocking findings first using their reproducers or
@@ -42,7 +49,10 @@ that state. Later work or unrelated overlays cannot supply proof.
 
 ## Report
 
-Identify the task or requirement IDs, exact changeset or commit and one verdict:
+Identify the task or requirement IDs, exact changeset or commit, the spec
+revision reviewed against and one verdict. For an accepted earlier design, put
+both revisions in the verdict line, such as `PASS (spec revision 1; current is
+3)`, and list what the current spec changes that this review does not cover.
 
 - `BLOCKED`: Name the unresolved input, conflict, or verification gap.
 - `CHANGES REQUIRED`: For each missing behavior, extra change, or broken decision,
