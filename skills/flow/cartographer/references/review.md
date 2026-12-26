@@ -16,8 +16,8 @@ report them to the user.
    flag the missing decision. Flag only differences that change observable
    behavior, a cross-task interface or another task's edit points; leave
    other differences to `artificer`.
-4. **Coverage:** Map every `Success:`, observable constraint and preservation
-   rule to a binding rule or direct link and a discriminating check. For weak
+4. **Coverage:** Map every acceptance criterion, observable constraint and
+   preservation rule to a binding rule or direct link and a discriminating check. For weak
    checks, show a violation at the changed boundary that would pass. Require
    distinct outcomes, not exhaustive inputs or unrelated regressions. Flag
    broken links, extra scope and unsourced decisions.

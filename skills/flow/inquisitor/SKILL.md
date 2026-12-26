@@ -28,8 +28,9 @@ an unreproducible boundary. Do not silently narrow or change modes.
 On re-review, verify prior blocking findings first using their reproducers or
 checks, then independently review the revised changeset against both contracts.
 
-- **Spec:** Verify the assigned clauses, including `Success:` and preservation,
-  even if tests pass. Do not require work explicitly assigned to later tasks.
+- **Spec:** Verify the assigned clauses, including acceptance criteria and
+  preservation, even if tests pass. Do not require work explicitly assigned to
+  later tasks.
 - **Handoff:** Answer each review question against Task Scope, Required
   Decisions and Verification. Check sourced decisions and declared
   intermediate state. Equivalent implementation steps are allowed; violations
