@@ -20,10 +20,12 @@ the design. Write no index or handoff until the user ends the survey.
 
 Do not change code or the spec. Record the invoking directory as an absolute
 output path now; write all outputs there even after changing directories.
-Locate the approved spec by user path, then unique workspace match; use its
-absolute path. The user is responsible for its readiness. Capture its
-`**Revision:** N` (1 if absent) when starting the design or restarting it after
-a revision.
+Locate the approved spec by user path, then unique workspace match. Each
+revision is its own file, `spec-<requirements>-<revision>.md`; use the highest one
+in that directory and its absolute path, and say so if the user named an older
+one. A spec with another name counts as revision 1. The user is responsible for
+its readiness. Fix the revision to design from when starting, or when restarting
+after a revision.
 
 A spec problem is an approved requirement that is unworkable, contradictory
 or missing something design needs, or a need to add, change or waive a
@@ -31,7 +33,7 @@ requirement or acceptance criterion. A missing `Target repo:` and choices the
 spec leaves to design are not problems. Splitting alone needs no revision.
 
 **Check:** Before exploring or designing, and whenever the user resumes after a
-stop, reread the spec. If a problem you reported remains and the user has not
+stop, find the highest revision again and read it. If a problem you reported remains and the user has not
 clarified it, report it again and stop as below. Otherwise, if the spec's
 revision is above 1, resolve the target repo as below, then follow
 [Redesign](references/redesign.md) before surveying.
@@ -60,8 +62,7 @@ location or the current repo.
 **Map:** Keep findings in `design/review-map.md` in the output path. If
 `design.md` or `design/` there belongs to another feature, use an unused
 `<stem>.md` and `<stem>/` for the whole design instead. Start the map with
-`- **Spec:** <absolute spec path>` and `- **Spec revision:** N`, then the repo
-revision if known, findings by Rn with `path:line` citations and symbols,
+`- **Spec:** <absolute spec path>`, then the repo revision if known, findings by Rn with `path:line` citations and symbols,
 **Open questions** and **Decisions**. Update it after every answer. If a map for
 this spec and revision exists without an index, continue from it without
 repeating settled questions.

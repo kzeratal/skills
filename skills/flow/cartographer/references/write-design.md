@@ -28,8 +28,8 @@ In the output path, use the [index](design-doc-template.md) for `design.md` and
 [handoff](task-handoff-template.md) for each `design/Tn.md`, or the stem chosen
 for the review map. Carry the map's shared decisions into the index's **Resolved
 Decisions** and single-task ones into that handoff. Link index and handoffs both
-ways with relative paths. Set `- **Spec revision:** N` in the
-index to the revision captured at the start, not one reread before writing.
+ways with relative paths. In the index's `Spec`, link the revision the design was
+made from, even if a newer one has appeared.
 Define shared contracts once in the index. State each rule in a binding section
 or link directly to its definition.
 

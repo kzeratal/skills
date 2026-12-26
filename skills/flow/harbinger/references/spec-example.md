@@ -1,7 +1,6 @@
 # Expense Reminder Spec
 
 **Status:** Confirmed
-**Revision:** 1
 
 ## Why
 

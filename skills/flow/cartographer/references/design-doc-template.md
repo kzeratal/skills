@@ -1,7 +1,6 @@
 # `<title>`
 
-- **Spec:** `<absolute path to the approved spec>`
-- **Spec revision:** N
+- **Spec:** `<absolute path>/spec-<requirements>-<revision>.md`
 - **Target repo:** `<absolute path>`
 - **Review map:** [review map](design/review-map.md)
 

@@ -13,7 +13,6 @@ SPEC = SKILLS / 'flow/harbinger/scripts/validate-spec.sh'
 MESSAGE = SKILLS / 'utility/seal/scripts/validate-message.sh'
 REVISION = SKILLS / 'flow/artificer/scripts/check-spec-revision.sh'
 VALID = '''# Invite Spec
-**Revision:** 1
 ## Still to decide
 ### When does an invite expire? (R2)
 ## Will do
@@ -56,7 +55,7 @@ class Contracts(unittest.TestCase):
 
     def spec(self, text, valid, diagnostic=''):
         with tempfile.TemporaryDirectory() as folder:
-            path = Path(folder) / 'draft spec.md'
+            path = Path(folder) / 'spec-guest invite-1.md'
             path.write_bytes(text.encode())
             result = subprocess.run(['bash', str(SPEC), str(path)], capture_output=True, text=True)
             self.assertEqual(result.returncode, 0 if valid else 1, result.stdout + result.stderr)
@@ -74,18 +73,18 @@ class Contracts(unittest.TestCase):
     def test_ids_only_mentioned(self):
         self.spec(VALID.replace('### R', '### '), False, 'no requirement IDs')
 
-    def test_missing_revision(self):
-        self.spec(VALID.replace('**Revision:** 1\n', ''), False, 'found 0')
-
-    def test_repeated_revision(self):
-        self.spec(VALID.replace('**Revision:** 1\n', '**Revision:** 1\n**Revision:** 2\n'), False, 'found 2')
-
-    def test_zero_revision(self):
-        self.spec(VALID.replace('**Revision:** 1', '**Revision:** 0'), False, 'at least 1')
-
     def test_bundled_example(self):
         example = SKILLS / 'flow/harbinger/references/spec-example.md'
         self.spec(example.read_text(), True)
+
+    def test_spec_name_without_revision(self):
+        with tempfile.TemporaryDirectory() as folder:
+            for name in ('spec-invite.md', 'spec-invite-0.md', 'spec-1.md', 'invite-1.md', 'spec-invite-1.spec'):
+                path = Path(folder) / name
+                path.write_text(VALID)
+                result = subprocess.run(['bash', str(SPEC), str(path)], capture_output=True, text=True)
+                self.assertEqual(result.returncode, 1, name)
+                self.assertIn('expected a name like', result.stdout)
 
     def message(self, text, valid):
         result = subprocess.run(['bash', str(MESSAGE), text], capture_output=True, text=True)
@@ -116,17 +115,16 @@ class SpecRevision(unittest.TestCase):
         folder = tempfile.TemporaryDirectory(prefix='spec revision ')
         self.addCleanup(folder.cleanup)
         self.dir = Path(folder.name)
-        self.path = self.dir / 'invite.md'
-        self.revise(1)
-        self.design(self.dir, 1)
+        self.design(self.dir, self.spec('spec-invite-1.md'))
 
-    def revise(self, revision):
-        self.path.write_text(f'# Invite Spec\n\n**Revision:** {revision}\n\n## Will do\n')
+    def spec(self, name):
+        path = self.dir / name
+        path.write_text('# Invite Spec\n\n## Will do\n')
+        return path
 
-    def design(self, folder, revision, extra=''):
+    def design(self, folder, spec, extra=''):
         (folder / 'design').mkdir(parents=True, exist_ok=True)
-        (folder / 'design.md').write_text(
-            f'# Invite\n\n- **Spec:** `{self.path}`\n- **Spec revision:** {revision}\n{extra}\n## Goal\n')
+        (folder / 'design.md').write_text(f'# Invite\n\n- **Spec:** `{spec}`\n{extra}\n## Goal\n')
         (folder / 'design/T1.md').write_text(
             '# T1\n\n- **Design:** [Design index](../design.md)\n\n## Task Scope\n')
 
@@ -139,37 +137,48 @@ class SpecRevision(unittest.TestCase):
     def test_matching_design(self):
         self.assertIn('ALLOWED', self.check(0))
 
-    def test_spec_without_revision(self):
-        self.path.write_text('# Invite Spec\n\n## Will do\n')
+    def test_latest_design_with_older_revisions(self):
+        self.design(self.dir, self.spec('spec-invite-2.md'))
+        self.assertIn('matches spec revision 2', self.check(0))
+
+    def test_similarly_named_spec(self):
+        self.spec('spec-invite-list-7.md')
         self.check(0)
 
     def test_windows_files(self):
-        self.revise(2)
-        self.design(self.dir, 2)
-        for file in (self.path, self.dir / 'design.md', self.dir / 'design/T1.md'):
+        self.design(self.dir, self.spec('spec-invite-2.md'))
+        for file in (self.dir / 'design.md', self.dir / 'design/T1.md'):
             file.write_bytes(file.read_bytes().replace(b'\n', b'\r\n'))
         self.check(0)
 
     def test_revised_spec_asks(self):
-        self.revise(3)
+        self.spec('spec-invite-9.md')
+        latest = self.spec('spec-invite-10.md')
         output = self.check(3)
-        self.assertIn('design is for spec revision 1; the spec is at revision 3', output)
-        self.assertIn(f'Spec: {self.path}\n', output)
+        self.assertIn('design is for spec revision 1; the spec is at revision 10', output)
+        self.assertIn(f'Spec: {latest}\n', output)
+
+    def test_spec_with_another_name(self):
+        for name, newer in (('party.md', 'spec-party-2.md'), ('spec-picnic.md', 'spec-picnic-2.md')):
+            self.design(self.dir, self.spec(name))
+            self.check(0)
+            latest = self.spec(newer)
+            self.assertIn(f'Spec: {latest}\n', self.check(3))
+
+    def test_missing_spec(self):
+        (self.dir / 'spec-invite-1.md').unlink()
+        self.assertIn('cannot read file', self.check(2))
 
     def test_moved_design(self):
-        self.design(self.dir / 'plans', 1)
+        self.design(self.dir / 'plans', self.dir / 'spec-invite-1.md')
         self.check(0, self.dir / 'plans')
 
     def test_pending_design(self):
-        self.design(self.dir, 1, '- **Approval:** pending\n')
+        self.design(self.dir, self.dir / 'spec-invite-1.md', '- **Approval:** pending\n')
         self.assertIn('awaits approval', self.check(1))
-        self.revise(2)
+        self.spec('spec-invite-2.md')
         self.check(1)
 
     def test_interrupted_replacement(self):
         (self.dir / 'design.md').unlink()
         self.assertIn('design.md', self.check(2))
-
-    def test_invalid_revision(self):
-        self.design(self.dir, 'N')
-        self.check(2)

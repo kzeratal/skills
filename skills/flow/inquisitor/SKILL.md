@@ -23,11 +23,12 @@ Use prerequisites as context and consult callers in the reviewed state. Report
 `BLOCKED` for missing inputs, ambiguous ownership, conflicting contracts or
 an unreproducible boundary. Do not silently narrow or change modes.
 
-Compare the design index's `Spec revision` with the spec's `Revision` (1 if
-absent). If they differ, require the user's acceptance of the earlier design,
+Compare the spec file the design index links with the highest revision beside it
+(`spec-<requirements>-<revision>.md`; another name counts as revision 1). If they
+differ, require the user's acceptance of the earlier design,
 from the task's handoff report or the user; otherwise report `BLOCKED`. Once
-accepted, the handoffs govern: read their cited clauses at the design's revision
-if available. Report differences from the current spec as not covered, not as
+accepted, the handoffs govern: read their cited clauses in the spec file the
+index links, or in Git if that file was overwritten. Report differences from the current spec as not covered, not as
 violations.
 
 ## Check the Two Contracts

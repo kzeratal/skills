@@ -134,7 +134,7 @@ When the god asks about progress, or after about every five decisions, summarize
 
 Draft when the god has clearly agreed to the direction, all spec-level decisions are confirmed, nothing is waiting for review, and every requirement has acceptance criteria the god can check personally.
 
-Draft in a temporary file using the [spec template](references/spec-template.md). Match the tone and length of the [example](references/spec-example.md), but take none of its content. Leave out technical approaches, and remove sections, fields, and labels that do not apply. Always keep the `**Revision:** 1` line; never translate its label.
+Draft in a temporary directory, under the final file name from "Deliver the spec", using the [spec template](references/spec-template.md). Match the tone and length of the [example](references/spec-example.md), but take none of its content. Leave out technical approaches, and remove sections, fields, and labels that do not apply.
 
 The same file serves the god, who loses focus easily, and the followers, who see nothing else. If the god gives up reading, the spec has failed, however complete it is.
 
@@ -156,7 +156,7 @@ If the god wants to stop early, do not fill in answers for them. List what is un
 
 Before delivering, pass both checks:
 
-1. Run `bash scripts/validate-spec.sh <draft>` from this skill's directory with the absolute draft path. Fix the `Revision` line or requirement numbers until it passes. Skip this only when the god stopped before any requirement was settled; never invent one to pass.
+1. Run `bash scripts/validate-spec.sh <draft>` from this skill's directory with the absolute draft path. Fix the file name or requirement numbers until it passes. Skip this only when the god stopped before any requirement was settled; never invent one to pass.
 2. Give an independent read-only reviewer **only** the draft path and the instructions below, not the conversation. The reviewer must not read code.
    - For each requirement, flag anything missing that would change scope or acceptance: who may do it, what triggers it, input limits, who else is affected, failures and exceptions (including removal), and observable success.
    - Flag contradictions, and scope or acceptance choices hidden under "Choices and risks" or "Still to decide" without being marked as not confirmed.
@@ -170,9 +170,9 @@ If no independent reviewer is available, report `BLOCKED`; never review your own
 
 ## Deliver the spec
 
-Use the format the god names. Otherwise create a document if a document tool is available, or a Markdown file if not. Do not overwrite an unrelated file.
+Save the spec as `spec-<requirements>-<revision>.md`, a Markdown text file such as `spec-expense-reminder-1.md`. `<requirements>` is a short name for what is needed, with hyphens for spaces, and stays the same in every revision. `<revision>` starts at 1; only the file name carries it. If the god wants another format, provide it as an extra copy. Do not overwrite an unrelated file; choose another name.
 
-Never present anything the god has not confirmed as final. Point out the risk or undecided item with the most impact, then ask: where did you stop reading, or have to read twice? Only the god can judge this; the reviewer cannot. Rewrite that part without changing its meaning; this needs no approval and keeps the revision number. Handle any change to a requirement or acceptance criterion under "Revise an existing spec", even in this session.
+Never present anything the god has not confirmed as final. Point out the risk or undecided item with the most impact, then ask: where did you stop reading, or have to read twice? Only the god can judge this; the reviewer cannot. Rewrite that part without changing its meaning; this needs no approval and keeps the same file name. Handle any change to a requirement or acceptance criterion under "Revise an existing spec", even in this session.
 
 Once that is settled, if other requests are waiting, name them and ask whether to start the next one. Give it its own consultation and its own spec file, reusing shared rules already settled without asking again.
 
@@ -180,17 +180,17 @@ Once that is settled, if other requests are waiting, name them and ask whether t
 
 For an existing spec, use this order instead of reopening the whole consultation:
 
-1. Read the spec. Ask what to change if the god hasn't said.
+1. Read the highest revision of the spec in its directory; if the god named an older one, say so. Ask what to change if the god hasn't said.
 2. Use the look-back in "After each answer" to find what's touched: requirements added, modified or removed; those that depend on them, directly or indirectly; those that conflict with added or modified text; and shared rules or exclusions that change.
 3. Apply "Consultation order" only to touched items. Treat untouched requirements as fixed: don't ask about them or offer to change them. If the problem, goal or scope changes, confirm the changed direction as in stage 4 without reopening untouched decisions.
 4. Make two temporary copies of the existing spec: an untouched base and the draft. Edit the draft, not the template. Keep untouched text word for word, with its IDs and layout. Give new requirements unused IDs. Never renumber to pass the validator; if the existing spec has duplicate IDs, ask the god to approve a new ID for one of them.
-5. Set the draft's `**Revision:** N` line, below the title and any status line, to one more than the base's. A base without the line counts as 1.
+5. Name the draft `spec-<requirements>-<revision>.md`, keeping the base's `<requirements>` and adding one to its revision. A base not named this way counts as revision 1; use its file name as `<requirements>`, without the extension or a leading `spec-`.
 6. Run both checks in "Get an independent review". Handle findings on touched items as usual. Mention findings on untouched items, but don't ask about them, change them or repeat the checks for them.
 7. Leave the checked draft unchanged. Show what is added, changed and removed, and the riskiest point. Then ask one question, in place of the reading question: approve this revision?
 
 Then follow the god's answer:
 
-- **Approved:** replace the spec only if it still matches the base, in one command: `cmp -s "$base" "$spec" && cp "$draft" "$spec"`. If it no longer matches, install nothing, say what changed, redo these steps from the current spec and ask again. Once replaced, name `cartographer` with the absolute spec path as the next step, mention any waiting requests without asking about them, and stop. Do not start `cartographer`.
+- **Approved:** save the draft beside the existing spec as a new file, only if the existing one still matches the base and the new name is unused, in one command: `cmp -s "$base" "$spec" && [ ! -e "$new" ] && cp "$draft" "$new"`. Never change or remove earlier revisions. If the command fails, install nothing, say what changed, redo these steps from the highest revision and ask again. Once saved, name `cartographer` with the new file's absolute path as the next step, mention any waiting requests without asking about them, and stop. Do not start `cartographer`.
 - **Changes requested:** redo these steps with the new request, then ask again.
 - **Rejected, or stopped at any point:** leave the spec as it is, without adding "Still to decide". Say that it and its design still stand and design can continue, but any problem `cartographer` reported must be settled first.
 
