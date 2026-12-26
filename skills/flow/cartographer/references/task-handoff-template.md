@@ -26,6 +26,6 @@ _Optional local guidance only._
 ## Verification
 
 - **Method review:** _What distinguishes this design in the diff if alternatives pass the same tests? Don't test private implementation details._
-- **Run:** _Give working directory, setup, harness and focused and affected-caller commands or reproducible manual steps. Mark proposed checks. State the expected behavioral failure and what already passes, including test-only coverage._
+- **Run:** _Give working directory, setup, harness and focused and affected-caller commands or reproducible manual steps. State what behavior is missing today and what already passes, including test-only coverage. Mark proposed checks; require a new automated test only if the spec or repo does, and cite it. Don't prescribe when tests are written._
 - **Focused:** _Cover each owned clause and preservation rule: input → caller result, state and required or forbidden effects. Identify observation points. One check may cover several clauses._
 - **Integration:** _Producer input → real consumer → expected final behavior. If owned elsewhere, link that task. If none, write `None.`_

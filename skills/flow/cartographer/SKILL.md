@@ -80,8 +80,8 @@ Record choices and consequences.
   exist.
 - From each prerequisite state, specify **one method**: responsibilities,
   edit points, interfaces, algorithm, data flow and operation order. Cite spec
-  and repo. Leave test construction, private helpers and equivalent local flow
-  to `artificer`. Name unresolved choices and block handoff.
+  and repo. Leave test construction, development mode, private helpers and
+  equivalent local flow to `artificer`. Name unresolved choices and block handoff.
 - Choose inputs exposing dropped conditions, misleading proxies and adjacent
   regressions. Check forbidden effects directly, not just final state.
 
