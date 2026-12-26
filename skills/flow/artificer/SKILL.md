@@ -11,6 +11,20 @@ evidence, committed or not. Block on missing prerequisites, conflicting
 contracts or unexpected overlap. Only Task Scope, Required Decisions and
 Verification bind; Implementation Notes are not assertions.
 
+Before case design, and again immediately before changing the first project file
+(including tests), run `bash scripts/check-spec-revision.sh <handoff>` from this
+skill's directory with the absolute handoff path. Change no files until it
+allows the task or the user accepts the difference:
+
+- **ALLOWED:** continue.
+- **ASK:** state both revisions and ask whether to redesign or to continue this
+  task with its earlier design. Redesign: name `cartographer` with the printed
+  spec path and stop. Continue: don't ask again for this task unless the spec's
+  revision changes.
+- **BLOCKED:** say the design awaits approval in `cartographer` and stop, even
+  if the user insists.
+- **ERROR:** report it and stop.
+
 Before designing production-change tests, require **Required Decisions** to
 state or directly link the **Method**. Never infer the method from existing
 code or expected outcomes. If it is missing or leaves a design choice open
@@ -29,8 +43,8 @@ integration. Honor each requested pause independently:
 
 1. **Case approval, if requested:** Show criterion, input/action and exact
    expectation per case. Ask only about cases; wait before any edit. Pass
-   approved cases, spec and handoff paths, worktree and baseline to a new
-   session without replanning or repeating approval.
+   approved cases, spec and handoff paths, worktree, baseline and any accepted
+   spec revision to a new session without replanning or repeating approval.
 2. **RED:** Write or update tests first. Record focused command, failing case,
    expected and actual result. Setup, fixture or unrelated failures don't count.
    Identify passing test-only coverage. If all behavior-change cases pass,
@@ -47,4 +61,5 @@ integration. Honor each requested pause independently:
 Hand off the task ID, baseline and exact task-only delta (including tests and
 new files) as a reproducible patch or snapshot pair. Report RED/GREEN commands
 and results for that state, unrelated overlays and remaining integration owners.
+If the user accepted an earlier design, report both spec revisions.
 Commit only if authorized, via `seal`; report any commit ID. Never push or merge.

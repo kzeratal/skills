@@ -1,6 +1,7 @@
 # [Name] Spec
 
 **Status:** [Confirmed / N items still to decide / Direction not confirmed. Do not start building.]
+**Revision:** 1
 
 ## Why
 
