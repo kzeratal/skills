@@ -1,6 +1,7 @@
 ---
 name: brainstorm
 description: Use when the user wants to brainstorm, clarify a concern, challenge an idea, explore alternatives, or weigh a decision. Not for factual lookups or carrying out a chosen action.
+disable-model-invocation: true
 ---
 
 # Brainstorm
