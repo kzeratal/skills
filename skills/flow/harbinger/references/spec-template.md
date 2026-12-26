@@ -1,37 +1,39 @@
-# `<title>`
+# [Name] Spec
 
-Description: <In one sentence, state what the release enables for whom.>
+**Status:** [Confirmed / N items still to decide / Direction not confirmed. Do not start building.]
 
-Date: <date>  
-Target repo: <repository>
+## Why
 
-## Key Decisions
+- **Problem:** [Who has what problem, when, and how they handle it today]
+- **Goal:** [What will be different, and how we will know]
 
-- <State one confirmed choice that changes the outcome.> (R1)
+## Still to decide
 
-## Requirements
+### [Question] (R1)
 
-### R1 — `<Short requirement name>`
+- **Recommendation (not confirmed):** [Choice and reason]
+- **Pros:** [Concrete result]
+- **Cons:** [Concrete result]
 
-<State one user-visible outcome.>
+## Will do
 
-- <State one rule or constraint per bullet.>
-- Success: <State the observable result.>
+### R1 — [Result in a few words]
 
-### R2 — `<Short requirement name>`
+[Who can do or will notice what, and when, in one sentence.]
 
-<State the next user-visible outcome.>
+- [Rule, limit, or exception]
+- **Done when:** [In this situation, this action gives this result]
 
-- Success: <State the observable result.>
+## Will not do
 
-## Out of Scope
+- [Exclusion]
+- **Later:** [Separate request waiting for its own spec]
 
-- <exclusion>
+## Applies to everything
 
-## Assumptions
+- [Shared rule, deadline, budget, or other limit]
 
-- <assumption>
+## Choices and risks
 
-## Open Questions
-
-- <question>
+- **[Choice], not [alternative]:** [Reason]. Cost: [con accepted].
+- **Risk:** [What could go wrong, and what was agreed]

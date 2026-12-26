@@ -11,15 +11,14 @@ ROOT = Path(os.environ.get('SKILL_ROOT', Path(__file__).resolve().parents[1])).r
 SKILLS = ROOT / 'skills'
 SPEC = SKILLS / 'flow/harbinger/scripts/validate-spec.sh'
 MESSAGE = SKILLS / 'utility/seal/scripts/validate-message.sh'
-VALID = '''Target repo: demo
-## Requirements
+VALID = '''# Invite Spec
+## Still to decide
+### When does an invite expire? (R2)
+## Will do
 ### R1 — Accept an invite
-- Success: The invite opens.
-### R2 — Reject expiry
-Success: Expired invites return 410.
-## Out of Scope
-## Assumptions
-## Open Questions
+Opening the invite lets the guest join.
+### R2 — Reject an expired invite
+The guest cannot join, unlike R1.
 '''
 
 
@@ -73,23 +72,14 @@ class Contracts(unittest.TestCase):
         self.spec(VALID.replace('\n', '\r\n'), True)
 
     def test_duplicate_requirement(self):
-        self.spec(VALID.replace('R2', 'R1'), False, 'duplicate requirement ID: R1')
+        self.spec(VALID.replace('### R2', '### R1'), False, 'duplicate requirement ID: R1')
 
-    def test_placeholder_repo(self):
-        self.spec(VALID.replace('demo', '<repository>'), False, 'Target repo:')
+    def test_ids_only_mentioned(self):
+        self.spec(VALID.replace('### R', '### '), False, 'no requirement IDs')
 
-    def test_missing_section(self):
-        self.spec(VALID.replace('## Assumptions', ''), False, 'missing section: ## Assumptions')
-
-    def test_placeholder_success(self):
-        self.spec(VALID.replace('The invite opens.', '<outcome>'), False, 'R1 has no filled')
-
-    def test_empty_success_before_crlf(self):
-        self.spec(VALID.replace('The invite opens.', '\r'), False, 'R1 has no filled')
-
-    def test_success_outside_requirements(self):
-        text = VALID.replace('Success: Expired invites return 410.', '')
-        self.spec(text + 'Success: Appears elsewhere.\n', False, 'R2 has no filled')
+    def test_bundled_example(self):
+        example = SKILLS / 'flow/harbinger/references/spec-example.md'
+        self.spec(example.read_text(), True)
 
     def message(self, text, valid):
         result = subprocess.run(['bash', str(MESSAGE), text], capture_output=True, text=True)
