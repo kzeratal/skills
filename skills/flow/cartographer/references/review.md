@@ -2,7 +2,8 @@
 
 Give an independent read-only reviewer only the checks below and paths to the
 spec, index, review map, target repo and handoff template. If unavailable,
-report `BLOCKED`; never self-approve. Fix violations. Re-review only when a fix
+report `BLOCKED`; never self-approve. Fix violations; if a fix needs a user
+decision, ask as in "Ask the user" of the main skill. Re-review only when a fix
 changes a binding section. After two rounds with findings remaining, stop and
 report them to the user.
 

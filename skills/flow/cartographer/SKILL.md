@@ -64,8 +64,25 @@ Save verified findings by Rn in `design/review-map.md`, starting with
 citations, symbols and open questions. Design from the map; reopen source only
 for gaps, conflicts or decisions needing more evidence.
 Present findings together. Document nonblockers; resolve blockers before
-design. Ask only for user decisions, one at a time with concrete options.
-Record choices and consequences.
+design.
+
+## Ask the user
+
+At any point before the design is final, ask when the spec, repo and conversation
+leave open a choice whose options differ in something the user would care about:
+visible behavior within the spec, compatibility, stored data, new dependencies,
+cost, risk, or how the work is split and released. Settle other choices yourself.
+
+Ask one question at a time, the one affecting the most other decisions first.
+Explain the choice in plain words, give two or three concrete options with pros
+and cons, recommend one, then wait. Never record a recommendation as the user's
+choice. If an answer would add, change or waive a requirement or acceptance
+criterion, follow **Stop** above.
+
+Record each answer, its reason and its consequence in the index's **Resolved
+Decisions**, or in the handoff if only one task uses it. Before writing the
+design, summarize the main choices, including those you settled, so the user can
+object; don't wait for approval.
 
 ## Design for focused review
 
@@ -81,7 +98,8 @@ Record choices and consequences.
 - From each prerequisite state, specify **one method**: responsibilities,
   edit points, interfaces, algorithm, data flow and operation order. Cite spec
   and repo. Leave test construction, development mode, private helpers and
-  equivalent local flow to `artificer`. Name unresolved choices and block handoff.
+  equivalent local flow to `artificer`. Put unresolved user choices to the user;
+  block handoff until they are settled.
 - Choose inputs exposing dropped conditions, misleading proxies and adjacent
   regressions. Check forbidden effects directly, not just final state.
 
