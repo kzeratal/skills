@@ -1,0 +1,17 @@
+{
+  "name": "jimmy-kao",
+  "owner": { "name": "kzeratal" },
+  "metadata": {
+    "description": "Agent skills for delivering code and maintaining reusable workflows."
+  },
+  "plugins": [
+    {
+      "name": "skills",
+      "version": "0.3.0",
+      "author": { "name": "kzeratal" },
+      "description": "Agent skills for delivering code and maintaining reusable workflows.",
+      "source": "./",
+      "skills": ["./skills/flow/", "./skills/utility/"]
+    }
+  ]
+}

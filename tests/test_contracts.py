@@ -28,24 +28,19 @@ class Contracts(unittest.TestCase):
     def test_marketplace_discovery(self):
         expected = {'harbinger', 'cartographer', 'artificer', 'inquisitor',
                     'brainstorm', 'seal', 'reflect', 'sharpen', 'pathfinder'}
-        for client, market in [('claude', '.claude-plugin'), ('codex', '.agents/plugins')]:
-            with self.subTest(client=client):
-                catalog = json.loads((ROOT / market / 'marketplace.json').read_text())
-                plugin, = catalog['plugins']
-                source = plugin['source']
-                path = source if isinstance(source, str) else source['path']
-                manifest = ROOT / path / f'.{client}-plugin/plugin.json'
-                config = json.loads(manifest.read_text())
-                self.assertEqual(config['name'], plugin['name'])
-                found = []
-                for group in config['skills']:
-                    for entry in (ROOT / path / group).glob('*/SKILL.md'):
-                        header = entry.read_text().split('---', 2)[1]
-                        name = re.search(r'^name: (\S+)$', header, re.M)[1]
-                        self.assertEqual(name, entry.parent.name)
-                        self.assertRegex(header, r'(?m)^description: (?:\|\s+)?\w')
-                        found.append(name)
-                self.assertCountEqual(found, expected)
+        catalog = json.loads((ROOT / '.omp-plugin/marketplace.json').read_text())
+        plugin, = catalog['plugins']
+        # OMP honors catalog skill paths only when the source is exactly './'.
+        self.assertEqual(plugin['source'], './')
+        found = []
+        for group in plugin['skills']:
+            for entry in (ROOT / group).glob('*/SKILL.md'):
+                header = entry.read_text().split('---', 2)[1]
+                name = re.search(r'^name: (\S+)$', header, re.M)[1]
+                self.assertEqual(name, entry.parent.name)
+                self.assertRegex(header, r'(?m)^description: (?:\|\s+)?\w')
+                found.append(name)
+        self.assertCountEqual(found, expected)
 
     def test_packaged_resources(self):
         # Generated document templates refer to future outputs, not bundled files.

@@ -1,8 +1,0 @@
-{
-  "name": "jimmy-kao",
-  "owner": { "name": "kzeratal" },
-  "description": "Agent skills for delivering code and maintaining reusable workflows.",
-  "plugins": [
-    { "name": "skills", "source": "./" }
-  ]
-}
