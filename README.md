@@ -4,12 +4,14 @@
 
 | Group | Skills |
 | --- | --- |
-| [Flow](skills/flow/) | `harbinger`, `cartographer`, `artificer`, `inquisitor`, `overseer` |
+| [Flow](skills/flow/) | `harbinger`, `alchemist`, `cartographer`, `artificer`, `inquisitor`, `overseer` |
 | [Utility](skills/utility/) | `brainstorm`, `seal`, `sharpen`, `reflect`, `pathfinder` |
+
+Start with `harbinger` for something new, or `alchemist` to discuss a change based on an existing repo's architecture. Both write a spec for `cartographer`.
 
 ## Requirements
 
-Loading a skill does not guarantee its workflow can run. For example, `harbinger` and `cartographer` require an independent read-only reviewer. `inquisitor` needs an isolated task changeset or an exact single-parent commit, plus check evidence for that state or a way to reproduce it. `overseer` requires background subagents and a Git target repo.
+Loading a skill does not guarantee its workflow can run. For example, `harbinger`, `alchemist` and `cartographer` require an independent read-only reviewer. `inquisitor` needs an isolated task changeset or an exact single-parent commit, plus check evidence for that state or a way to reproduce it. `overseer` requires background subagents and a Git target repo.
 
 ## Install and upgrade
 

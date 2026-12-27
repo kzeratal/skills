@@ -25,7 +25,7 @@ The guest cannot join, unlike R1.
 
 class Contracts(unittest.TestCase):
     def test_marketplace_discovery(self):
-        expected = {'harbinger', 'cartographer', 'artificer', 'inquisitor', 'overseer',
+        expected = {'harbinger', 'alchemist', 'cartographer', 'artificer', 'inquisitor', 'overseer',
                     'brainstorm', 'seal', 'reflect', 'sharpen', 'pathfinder'}
         catalog = json.loads((ROOT / '.omp-plugin/marketplace.json').read_text())
         plugin, = catalog['plugins']
@@ -73,9 +73,10 @@ class Contracts(unittest.TestCase):
     def test_ids_only_mentioned(self):
         self.spec(VALID.replace('### R', '### '), False, 'no requirement IDs')
 
-    def test_bundled_example(self):
-        example = SKILLS / 'flow/harbinger/references/spec-example.md'
-        self.spec(example.read_text(), True)
+    def test_bundled_examples(self):
+        for example in ('harbinger/references/spec-example.md',
+                        'alchemist/references/change-spec-example.md'):
+            self.spec((SKILLS / 'flow' / example).read_text(), True)
 
     def test_spec_name_without_revision(self):
         with tempfile.TemporaryDirectory() as folder:

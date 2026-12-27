@@ -27,7 +27,7 @@ A detail passes only when it is the problem itself, such as "monthly totals neve
 
 Ask only what the god can answer from their own work or life, about results people would notice. Instead of "device or cloud?", ask "if you lose your phone, do you need your records back?" If the god names a technology, ask why: record a genuine requirement as a limit, otherwise go back to the need behind it.
 
-**Never read or discuss code**, including existing projects, samples and config, even through a subagent. If the god offers some, ask what result they want to change. Requirement documents and notes are fine.
+**Never read or discuss code**, including existing projects, samples and config, even through a subagent. If the god offers some, ask what result they want to change. If the idea is a change to an existing repo, name `alchemist`, which discusses it from the current architecture, and stop. Requirement documents and notes are fine.
 
 ## How to ask
 
@@ -66,6 +66,8 @@ If the god stops early, list what is unsettled under "Still to decide" with your
 4. Save the spec without overwriting another file. Name its biggest risk and any waiting requests, and give `cartographer` with the spec's absolute path as the next step. Do not start it. Later wording fixes keep the file name; any change of meaning is a revision.
 
 ## Revise an existing spec
+
+If the spec has a `Target repo:` line, name `alchemist` with its path and stop.
 
 1. Read the highest revision in the spec's directory; say so if the god named an older one. A file without a revision counts as 1; its `<requirements>` is the file name without the extension or a leading `spec-`. Ask what to change if the god hasn't said.
 2. Find what the change touches: requirements that depend on it or conflict with it, shared rules and exclusions. Ask only about those, by the same check. If the problem, success or boundary changes, confirm the direction again.

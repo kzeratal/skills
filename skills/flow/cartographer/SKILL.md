@@ -47,16 +47,17 @@ revision is above 1, resolve the target repo as below, then follow
 [Redesign](references/redesign.md) before surveying.
 
 **Stop:** On finding a problem at any point, report it and the affected Rn. Tell
-the user to run `harbinger` with the absolute spec path to revise. Do not edit
-the spec, draft a revision, start `harbinger` or continue design. If the user
-wants to revise without a reported problem, name `harbinger` with that path and
+the user to run the spec's **revising skill** with the absolute spec path:
+`alchemist` if the spec has a `Target repo:` line, otherwise `harbinger`. Do not
+edit the spec, draft a revision, start that skill or continue design. If the user
+wants to revise without a reported problem, name that skill with that path and
 stop.
 
 **If the user answers instead:** Only an answer explaining what the spec
 already means clears a problem. A definition of an undefined term counts if
 consistent with every explicit requirement and acceptance criterion; do not
 assume the term imposes an unstated restriction. If the answer would add, change
-or waive a requirement or acceptance criterion, name `harbinger` with the
+or waive a requirement or acceptance criterion, name the revising skill with the
 absolute spec path again and stay stopped, even if the user insists. Continue
 only when all reported problems are clarified; otherwise report the rest and
 stay stopped. Record clarifications in the review map's **Decisions**.
