@@ -32,10 +32,13 @@ one. A spec with another name counts as revision 1. The user is responsible for
 its readiness. Fix the revision to design from when starting, or when restarting
 after a revision.
 
-A spec problem is an approved requirement that is unworkable, contradictory
-or missing something design needs, or a need to add, change or waive a
-requirement or acceptance criterion. A missing `Target repo:` and choices the
-spec leaves to design are not problems. Splitting alone needs no revision.
+A spec problem is an approved requirement that is unworkable or contradictory,
+an unclear problem, goal or scope, or a need to add, change or waive a
+requirement or acceptance criterion. Open details of how it works, such as
+limits, timings and failures, are not problems, whether or not the spec lists
+them under "Left to design": settle them with the user in Phase 1. Filling one
+in within the approved scope does not change a requirement. A missing
+`Target repo:` is not a problem either. Splitting alone needs no revision.
 
 **Check:** Before exploring or designing, and whenever the user resumes after a
 stop, find the highest revision again and read it. If a problem you reported remains and the user has not
@@ -72,10 +75,10 @@ location or the current repo.
 this spec and revision exists without an index, continue from it without
 repeating settled questions.
 
-**First pass:** From the spec, list what the design needs to know about the
-repo. Delegate that exploration to a read-only subagent using the
-`pathfinder` skill. Give it the target repo, approved spec path and relevant Rn
-IDs. Request a concise Cartographer handoff tracing each Rn's triggers, callers,
+**First pass:** From the spec, list its open details as open questions, and what
+the design needs to know about the repo. Delegate that exploration to a
+read-only subagent using the `pathfinder` skill. Give it the target repo,
+approved spec path and relevant Rn IDs. Request a concise Cartographer handoff tracing each Rn's triggers, callers,
 decisions, failure policies and observable results. Include affected callers,
 stored data, public interfaces and existing issues the design may rely on or
 worsen. If delegation is unavailable, use `pathfinder` inline. Verify what you
@@ -104,9 +107,10 @@ per reply:
   that raises it, explain it in plain words, give two or three concrete options
   with pros and cons, and recommend one.
 - **Agreement:** for decisions you made yourself, such as approach, edit points,
-  interfaces and data flow. List up to five related ones, each with your choice,
-  the reason and its main downside in plain words, then ask whether they agree.
-  Turn each one they reject or doubt into a **Choice** question.
+  interfaces and data flow, and for open details with a clear default. List up
+  to five related ones, each with your choice, the reason and its main downside
+  in plain words, then ask whether they agree. Turn each one they reject or
+  doubt into a **Choice** question.
 
 Mark a decision agreed only after the user says so; silence or an answer to
 something else doesn't count. Don't ask about what `artificer` decides, such as

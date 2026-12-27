@@ -21,13 +21,17 @@
 
 [Who can do or will notice what, and when, in one sentence.]
 
-- [Rule, limit, or exception]
+- [Rule or limit already settled]
 - **Done when:** [In this situation, this action gives this result]
 
 ## Will not do
 
 - [Exclusion]
 - **Later:** [Separate request waiting for its own spec]
+
+## Left to design
+
+- [Open detail of how it works, in a few words]
 
 ## Applies to everything
 

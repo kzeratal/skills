@@ -26,6 +26,11 @@ On the last day of each month, Mei sees which days have no expenses logged.
 
 - File taxes for her
 
+## Left to design
+
+- What the reminder says
+- What happens if her phone is off at 9 p.m.
+
 ## Choices and risks
 
 - **One reminder a night, not three:** Too many and she will turn them off. Cost: if she misses it, that day may go unlogged.
