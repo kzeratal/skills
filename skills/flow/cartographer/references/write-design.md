@@ -26,7 +26,8 @@ needing more evidence.
 
 In the output path, use the [index](design-doc-template.md) for `design.md` and
 [handoff](task-handoff-template.md) for each `design/Tn.md`, or the stem chosen
-for the review map. Carry the map's shared decisions into the index's **Resolved
+for the review map. Fill them in the user's language, keeping their headings and
+field labels in English. Carry the map's shared decisions into the index's **Resolved
 Decisions** and single-task ones into that handoff. Link index and handoffs both
 ways with relative paths. In the index's `Spec`, link the revision the design was
 made from, even if a newer one has appeared.

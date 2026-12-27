@@ -6,6 +6,11 @@ description: Survey the target repo for an approved spec while asking the user d
 Work in two phases: survey the repo and settle choices with the user, then write
 the design. Write no index or handoff until the user ends the survey.
 
+Use the user's language for the conversation and every file you write, whatever
+language the spec, repo or templates use. Keep template headings and bold field
+labels in English, since later skills look them up; leave code, paths, symbols
+and IDs unchanged.
+
 ## Terms
 
 - **Review question:** the one claim a reviewer of a task's diff must confirm.
