@@ -25,7 +25,7 @@ The guest cannot join, unlike R1.
 
 class Contracts(unittest.TestCase):
     def test_marketplace_discovery(self):
-        expected = {'harbinger', 'cartographer', 'artificer', 'inquisitor',
+        expected = {'harbinger', 'cartographer', 'artificer', 'inquisitor', 'overseer',
                     'brainstorm', 'seal', 'reflect', 'sharpen', 'pathfinder'}
         catalog = json.loads((ROOT / '.omp-plugin/marketplace.json').read_text())
         plugin, = catalog['plugins']
