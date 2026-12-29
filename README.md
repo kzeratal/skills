@@ -9,6 +9,8 @@
 
 Start with `harbinger` for something new, or `alchemist` to discuss a change based on an existing repo's architecture. Both write a spec for `cartographer`.
 
+Use `overseer` to run any approved implementation: pass one `Tn.md`, selected task IDs and their design index, or the index alone for all tasks. `overseer` dispatches `artificer` workers, sends each commit to an independent `inquisitor` reviewer, then lands passing commits on a local integration branch. Do not invoke `artificer` directly. `inquisitor` can still review an existing changeset on its own.
+
 ## Requirements
 
 Loading a skill does not guarantee its workflow can run. For example, `harbinger`, `alchemist` and `cartographer` require an independent read-only reviewer. `inquisitor` needs an isolated task changeset or an exact single-parent commit, plus check evidence for that state or a way to reproduce it. `overseer` requires background subagents and a Git target repo.

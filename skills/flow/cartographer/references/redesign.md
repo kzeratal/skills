@@ -56,8 +56,9 @@ approval.
   interruption leaves no runnable task: remove the earlier index, then its `T*.md` files and
   review map; move the staged handoffs and map into place; write the index last,
   without the pending line; remove the staging directory. Report the absolute
-  index path and handoff links, then stop without implementing.
+  index path and handoff links. Direct implementation to `overseer`, even for
+  one task, and stop without implementing.
 - **Changes requested:** edit the staged files, review again if a binding
   section changed, then ask again.
 - **Rejected:** remove the staging directory and leave the earlier design as it
-  is. Say `artificer` will ask before running any of its tasks.
+  is. Say `overseer` will ask before running tasks from the earlier design.

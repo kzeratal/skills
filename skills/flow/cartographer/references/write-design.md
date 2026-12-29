@@ -36,4 +36,5 @@ or link directly to its definition.
 
 Run [independent review](review.md) with a fresh reviewer, not the
 Pathfinder subagent. Only after it passes, report the absolute index path and
-handoff links. Stop without implementing.
+handoff links. Direct implementation requests to `overseer` with the index or
+selected handoffs, even for one task. Stop without implementing.

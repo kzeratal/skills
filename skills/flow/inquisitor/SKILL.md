@@ -10,7 +10,9 @@ description: |
 ## Set the Review Boundary
 
 Require the approved spec, matching handoffs and an exact boundary in the
-target repo. Stay read-only. Do not switch the user's checkout.
+target repo. Stay read-only. Do not switch the user's checkout. When dispatched
+by `overseer`, review the supplied task commit and return the verdict to
+`overseer`. Never implement the findings yourself.
 
 - **Task:** Compare the reproducible baseline (including prerequisite changes)
   with the task-only result using a patch or snapshot pair. Include new files
