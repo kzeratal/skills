@@ -25,17 +25,22 @@ branch.
    relies on. Sharing a file is not a reason.
 4. Base the run on the revision the user names, else the target repo's `HEAD`.
    Uncommitted changes are not included; ask first if a task needs them.
-5. Create branch `overseer/<requirements>/integration` (`<requirements>` from
-   the spec's file name) in its own worktree outside the target repo's checkout.
-6. Show the graph, the pairs you put in sequence and why, and the development
+5. Set `<run>` to `<requirements>-<revision>` from the spec linked in the design
+   index, even if the user accepted continuing with an earlier design. For
+   `spec-<requirements>-<revision>.md`, drop `spec-` and `.md`. For an unversioned
+   name, strip the extension and any leading `spec-`, then append `-1`.
+6. Keep `overseer-<run>.md` beside the handoffs. If it records the same spec
+   path, resume after checking it against Git and live agents. Otherwise start
+   a new run and create `overseer/<run>/integration` in its own worktree
+   outside the target repo's checkout. Leave other runs' files and branches
+   alone, including unversioned ones; if a required name is already taken by
+   another run, stop and report the collision.
+7. Show the graph, the pairs you put in sequence and why, and the development
    mode (the user's choice, else `artificer`'s default). Start without waiting
    for approval.
 
-Keep the run in `overseer.md` beside the handoffs: spec path, base, integration
-branch, and per task its state, agent, worktree, baseline, commit and verdict.
-Update it at every change. If one exists for the same spec path, resume it after
-checking it against Git and live agents; if for another, start a new run and
-leave its branches alone.
+Record the spec path, base, integration branch, and each task's state, agent,
+worktree, baseline, commit and verdict. Update the record at every change.
 
 ## Dispatch loop
 
@@ -45,8 +50,8 @@ dispatch **every** ready task in one batch. Never wait for a batch to finish:
 request a wake-up per result (`wake: each`). If worker slots run short, start the
 task with the longest chain of dependents first.
 
-**Implement:** Create branch `overseer/<requirements>/Tn` in a new worktree from
-the integration tip; that tip is its baseline. Give a background subagent:
+**Implement:** Create branch `overseer/<run>/Tn` in a new worktree from the
+integration tip; that tip is its baseline. Give a background subagent:
 
 - the `artificer` skill, absolute handoff and spec paths, worktree, baseline,
   mode and any accepted spec revision;
