@@ -3,8 +3,8 @@ name: cartographer
 description: Survey the target repo for an approved spec while asking the user design questions, then design selectable implementation tasks, one review question each. Not requirements gathering, coding or changeset review.
 ---
 
-Work in two phases: survey the repo and settle choices with the user, then write
-the design. Write no index or handoff until the user ends the survey.
+Design the simplest mechanism that meets the **whole approved spec**. Survey
+first. Write no index or handoff until the user ends the survey.
 
 Use the user's language for the conversation and every file you write, whatever
 language the spec, repo or templates use. Keep template headings and bold field
@@ -34,11 +34,9 @@ after a revision.
 
 A spec problem is an approved requirement that is unworkable or contradictory,
 an unclear problem, goal or scope, or a need to add, change or waive a
-requirement or acceptance criterion. Open details of how it works, such as
-limits, timings and failures, are not problems, whether or not the spec lists
-them under "Left to design": settle them with the user in Phase 1. Filling one
-in within the approved scope does not change a requirement. A missing
-`Target repo:` is not a problem either. Splitting alone needs no revision.
+requirement or acceptance criterion. Open details, including "Left to design",
+aren't problems or a questionnaire. Filling them within scope, resolving a
+missing `Target repo:` or splitting work needs no revision.
 
 **Check:** Before exploring or designing, and whenever the user resumes after a
 stop, find the highest revision again and read it. If a problem you reported remains and the user has not
@@ -76,55 +74,46 @@ location or the current repo.
 this spec and revision exists without an index, continue from it without
 repeating settled questions.
 
-**First pass:** From the spec, list its open details as open questions, and what
-the design needs to know about the repo. Delegate that exploration to a
-read-only subagent using the `pathfinder` skill. Give it the target repo,
-approved spec path and relevant Rn IDs. Request a concise Cartographer handoff tracing each Rn's triggers, callers,
-decisions, failure policies and observable results. Include affected callers,
-stored data, public interfaces and existing issues the design may rely on or
-worsen. If delegation is unavailable, use `pathfinder` inline. Verify what you
-rely on, then tell the user briefly what exists today and what it means for the
-spec.
+**Survey:** Give a read-only subagent `pathfinder`, the target repo, approved
+spec path and Rn IDs. Request a concise trace per Rn: triggers, affected callers,
+rules, failure policies, observable results, stored data, public interfaces and
+issues the change relies on or risks worsening. If unavailable, use `pathfinder`
+inline. Verify what you rely on. Briefly explain what exists and what it means
+for the spec.
 
-**Then repeat until no question is open and the user has agreed to every
-decision:**
+**Before opening a question, in this order:**
 
-1. Pick the open question affecting the most other decisions.
-2. Read the code it depends on until the options are concrete, using
-   `pathfinder` again for wide searches. If the spec, conversation or a repo fact
-   answers it, record that and pick the next. An existing repo pattern is a
-   reason to recommend an option, not an answer.
-3. Ask as below, then wait.
-4. Record the answer, reason and consequence. Look at the repo again for what it
-   opens, closes or contradicts, and update the open questions. If it undermines
-   an earlier answer, say so and ask that one again.
+1. Which requirement, preservation rule or concrete risk makes this decision
+   necessary? If none, omit it. Don't turn an imagined case into a rule.
+2. Use the spec, prior answers, repo facts and general rules. Design the
+   mechanism, not each consequence. If placement already fills the nearest
+   reachable space, a small cavity needs no separate overflow policy. Check
+   real contradictions, data loss or crashes; don't silently accept them.
+3. Leave equivalent local choices to `artificer` and tuning to feedback.
+4. Ask only about material differences in the core experience, hard-to-reverse
+   commitments or significant tradeoffs the user must settle. Otherwise, if a
+   starting value or method is needed, choose the simplest reversible one.
+   Record your choice as yours, with its basis and consequence, not as consent.
 
-**Ask the user** about every design decision, in one of two ways, one question
-per reply:
+Ask the most consequential question first. Explain what raised it and the
+concrete difference in plain words. Offer two or three viable options with
+pros, cons and a recommendation when available, then wait. One choice per
+reply, never a batch of approvals.
 
-- **Choice:** when the options differ in something they would care about: visible
-  behavior within the spec, compatibility, stored data, new dependencies, cost,
-  risk, or how the work is split and released. Say what you found in the repo
-  that raises it, explain it in plain words, give two or three concrete options
-  with pros and cons, and recommend one.
-- **Agreement:** for decisions you made yourself, such as approach, edit points,
-  interfaces and data flow, and for open details with a clear default. List up
-  to five related ones, each with your choice, the reason and its main downside
-  in plain words, then ask whether they agree. Turn each one they reject or
-  doubt into a **Choice** question.
+Before **further exploration or experiments**, name the decision and what
+different results would change. Stop when there's enough evidence to choose.
+Don't probe hypothetical combinations for completeness.
 
-Mark a decision agreed only after the user says so; silence or an answer to
-something else doesn't count. Don't ask about what `artificer` decides, such as
-private helpers. If an answer would add, change or waive a requirement or
-acceptance criterion, follow **Stop** above.
+Record each answer, reason and consequence. Reopen only choices it invalidates.
+Apply **Stop** to actual spec problems, not optional extensions.
 
-**End the survey:** Summarize the agreed decisions and remaining risks. Ask one
-question: is anything missing or wrong, or should you write the design? Go on
-only when the user says to.
+**End the survey** when implementation needs no further user choice. Summarize
+what the user chose, any consequential defaults and remaining risks. Ask once:
+is anything missing or wrong, or should you write the design? Wait for permission.
 
 ## Phase 2: Write the design
 
-Follow [Write the design](references/write-design.md). Use only agreed decisions.
-If designing or reviewing needs a new or changed one, stop writing, ask about it
-as in Phase 1, then update everything it affects. Don't repeat the end-of-survey
+Follow [Write the design](references/write-design.md). Apply the same filter
+to gaps found in writing or review. Pause only for a necessary user choice or
+spec problem; update affected decisions and tasks. Don't repeat the closing
 question.

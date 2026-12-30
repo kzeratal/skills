@@ -26,17 +26,13 @@ approval.
      Find spec changes by comparing the spec file the earlier design links with
      the current one. If that revision was overwritten or removed, use Git, then
      what the earlier design cites. When you can't tell, treat it as affected.
-   - **Ask only about affected and new decisions**, as in Phase 1. Say what
-     changed and what the user decided before. Drop decisions no longer needed
-     and say so.
-   - **Then confirm the rest together:** list every unaffected decision in one
-     reply, grouped by topic, each with its choice and reason, and ask one
-     question: do they all still stand? Reopen only those the user rejects or
-     doubts, plus any that depend on them. Until the user answers, mark them
-     unconfirmed in the new map; none counts as agreed.
+   - Carry unaffected decisions forward with their original basis and
+     attribution. Don't ask for blanket reconfirmation. Drop obsolete ones.
+     Apply Phase 1 to affected and new choices; when asking, explain what
+     changed and what the user chose before.
 
-   In Phase 2 write every task anew from the agreed decisions; don't copy
-   earlier handoffs.
+   In Phase 2 write every task anew from the updated map; don't copy earlier
+   handoffs.
 2. Write everything, including the review map, under `<stem>-redesign/` in the
    output path, where `<stem>` is the earlier index's name without `.md` or the
    one Phase 1 would choose. Keep the final relative names, such as

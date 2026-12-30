@@ -16,8 +16,8 @@
 
 ## Required Decisions
 
-- **Method:** _Specify the algorithm, interfaces, data flow and operation order at the edit points. Cite the rationale. Link directly to shared decisions._
-- **Outcomes:** _Per branch: full trigger → caller result, state transition and required or forbidden effects. Cite or link each rule._
+- **Method:** _Give the necessary steps and interfaces at the edit points. Bind algorithms, data flow or order only where they matter. Distinguish user choices from design defaults, cite the basis and link shared decisions._
+- **Outcomes:** _For each required outcome: trigger → caller result, state transition and required or forbidden effects. Cite or link the governing rule._
 
 ## Implementation Notes
 
@@ -25,7 +25,7 @@ _Optional local guidance only._
 
 ## Verification
 
-- **Method review:** _What distinguishes this design in the diff if alternatives pass the same tests? Don't test private implementation details._
+- **Method review:** _Which binding constraints need diff review beyond the tests? Allow equivalent local methods. Don't test private implementation details._
 - **Run:** _Give working directory, setup, harness and focused and affected-caller commands or reproducible manual steps. State what behavior is missing today and what already passes, including test-only coverage. Mark proposed checks; require a new automated test only if the spec or repo does, and cite it. Don't prescribe when tests are written._
 - **Focused:** _Cover each owned clause and preservation rule: input → caller result, state and required or forbidden effects. Identify observation points. One check may cover several clauses._
 - **Integration:** _Producer input → real consumer → expected final behavior. If owned elsewhere, link that task. If none, write `None.`_

@@ -10,7 +10,7 @@ _State the outcome and why it matters in one or two sentences._
 
 ## Task Index
 
-_List tasks in dependency order. Select by task ID._
+_List tasks in dependency order. Identify the earliest useful end-to-end check or trial. Select by task ID._
 
 | Task | Approved clauses | Review question | Depends on |
 | --- | --- | --- | --- |
@@ -29,8 +29,8 @@ each stated release restriction. Write `None.` if empty._
 
 ## Resolved Decisions
 
-_One heading per other shared decision: basis, choice and consequence.
-Trace shared algorithms and ordered data flow across tasks. Keep local
+_One heading per other shared decision: basis, who chose it and consequence.
+Trace necessary algorithms and ordered data flow across tasks. Keep local
 decisions in handoffs. Write `None.` if empty._
 
 ## Out of scope

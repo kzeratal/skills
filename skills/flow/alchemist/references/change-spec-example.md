@@ -40,10 +40,6 @@ Opening a reminder always shows today. It will show the day the reminder is abou
 - Let her choose reminder times
 - **Later:** Reminders for shared accounts
 
-## Left to design
-
-- What happens if her phone is off on Sunday morning
-
 ## Choices and risks
 
 - **Move Saturday's reminder, not add a second one:** Too many and she will turn them off. Cost: up to two reminders on Sunday.

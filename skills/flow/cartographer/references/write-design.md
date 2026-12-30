@@ -5,6 +5,9 @@ needing more evidence.
 
 ## Design for focused review
 
+- Cover the whole spec. Within dependencies and safety constraints, order
+  tasks for the earliest useful end-to-end check or user trial. Don't require
+  each task to ship or dismantle working behavior early without need.
 - One task per independently checkable question, even within a call chain.
   Don't split by requirement, file or commit plan. Keep inseparable effects in
   one task and name the invariant. Check each preservation rule in the same
@@ -14,11 +17,10 @@ needing more evidence.
   with a resolving task. Give each cross-task contract one owner (prefer an
   existing task) to check the real producer-to-consumer path once both sides
   exist.
-- From each prerequisite state, specify **one method**: responsibilities,
-  edit points, interfaces, algorithm, data flow and operation order. Cite spec
-  and repo. Leave test construction, development mode, private helpers and
-  equivalent local flow to `artificer`. Block handoff until the user has agreed
-  to every decision in it.
+- From each prerequisite state, specify one workable path. Bind only what
+  correctness, verification or coordination needs. Cite the spec and repo;
+  distinguish user choices from design defaults. Leave equivalent local
+  methods, private helpers, test construction and development mode to `artificer`.
 - Choose inputs exposing dropped conditions, misleading proxies and adjacent
   regressions. Check forbidden effects directly, not just final state.
 

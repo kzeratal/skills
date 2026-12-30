@@ -5,7 +5,7 @@
 ## Why
 
 - **Problem:** [Who has what problem, when, and how they handle it today]
-- **Goal:** [What will be different, and how we will know]
+- **Goal:** [The smallest outcome worth trying and how someone will judge it in one situation]
 
 ## Still to decide
 
@@ -31,7 +31,7 @@
 
 ## Left to design
 
-- [Open detail of how it works, in a few words]
+- [Unresolved choice needed to deliver the goal]
 
 ## Applies to everything
 

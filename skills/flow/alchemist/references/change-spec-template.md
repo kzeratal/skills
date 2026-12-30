@@ -8,7 +8,7 @@ Target repo: [absolute path]
 
 - **Today:** [How the affected part works now, checked in the repo]
 - **Problem:** [Who that hurts, when, and how they handle it]
-- **Goal:** [What will be different, and how we will know]
+- **Goal:** [One before-and-after scenario that shows whether the change works]
 
 ## Still to decide
 
@@ -40,7 +40,7 @@ Target repo: [absolute path]
 
 ## Left to design
 
-- [Open detail of how it works, in a few words]
+- [Unresolved choice needed for this change]
 
 ## Applies to everything
 
