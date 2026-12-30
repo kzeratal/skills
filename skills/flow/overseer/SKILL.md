@@ -4,8 +4,9 @@ description: Run implementation for any Cartographer task selection, from one Tn
 ---
 
 This is the only implementation entry point for Cartographer tasks, even a
-single task. Dispatch `artificer` implementers and independent `inquisitor`
-reviewers. If background workers are unavailable, report the blocker. Never
+single task. Dispatch `artificer` on the default agent (omit `agent`) and
+`inquisitor` on an independent `agent: reviewer`. Leave model and effort to
+the profile. If either worker type is unavailable, report the blocker. Never
 implement or resolve conflicts yourself.
 
 Running this skill authorizes local worktrees, branches and one commit per task

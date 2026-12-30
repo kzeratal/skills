@@ -16,7 +16,7 @@ Settle four things: who has what problem today and how they cope, one before-and
 
 Resolve the target repo from the user's words or the current directory; ask if neither settles it. If there is no working foundation to change, name `harbinger` and stop.
 
-Before asking, give a read-only subagent `pathfinder`, the repo and the idea. Trace the affected path, dependencies, constraints, saved data, public interfaces and checks with `path:line` citations. If unavailable, use `pathfinder` inline. Verify what you rely on. Explore further only to establish feasibility, necessary changes or preservation risks. The repo isn't a list of things to improve.
+Before asking, dispatch `pathfinder` with `agent: scout`, the repo and the idea. If `scout` is unavailable, use `pathfinder` inline. Trace the affected path, dependencies, constraints, saved data, public interfaces and checks with `path:line` citations. Verify what you rely on. Explore further only to establish feasibility, necessary changes or preservation risks. The repo isn't a list of things to improve.
 
 **The repo is the only authority on today's behavior.** Earlier specs and designs may be outdated or gone: never require one. If one exists, use it only for the reasons behind a rule. If it disagrees with the repo in a way that affects the change, ask which was intended.
 

@@ -79,12 +79,12 @@ location or the current repo.
 this spec and revision exists without an index, continue from it without
 repeating settled questions.
 
-**Survey:** Give a read-only subagent `pathfinder`, the target repo, approved
-spec path and Rn IDs. Request a concise trace per Rn: triggers, affected callers,
-rules, failure policies, observable results, stored data, public interfaces and
-issues the change relies on or risks worsening. If unavailable, use `pathfinder`
-inline. Verify what you rely on. Briefly explain what exists and what it means
-for the spec.
+**Survey:** Dispatch `pathfinder` with `agent: scout`, the target repo, approved
+spec path and Rn IDs. If `scout` is unavailable, use `pathfinder` inline.
+Request a concise trace per Rn: triggers, affected callers, rules, failure
+policies, observable results, stored data, public interfaces and issues the
+change relies on or risks worsening. Verify what you rely on. Briefly explain
+what exists and what it means for the spec.
 
 **Before opening a question, in this order:**
 

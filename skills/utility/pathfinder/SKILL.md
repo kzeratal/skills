@@ -5,7 +5,7 @@ description: Explore a repository read-only to locate feature or API files, summ
 
 # Pathfinder
 
-Help the reader find the next file to open. Ground each finding in the current checkout.
+Help the reader find the next file to open. Ground each finding in the current checkout. When invoked directly, work in the current session.
 
 ## Choose the smallest useful answer
 
@@ -44,7 +44,3 @@ For a requested Cartographer handoff, include the scope, revision if known, veri
 - `$pathfinder list authentication API files and summarize each file's functionality`
 - `$pathfinder locate callers of load_proxy_config`
 - `$pathfinder trace a firmware upgrade request from route registration to job submission`
-
-## Model guidance
-
-Terra Low is the suggested starting point for inventories. Consider Medium for ambiguous dispatch or cross-module state transitions. The caller controls model selection and reasoning effort.
