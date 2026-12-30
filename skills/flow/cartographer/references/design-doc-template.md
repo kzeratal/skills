@@ -2,7 +2,7 @@
 
 - **Spec:** `<absolute path>/spec-<requirements>-<revision>.md`
 - **Target repo:** `<absolute path>`
-- **Review map:** [review map](design/review-map.md)
+- **Review map:** [review map](review-map.md)
 
 ## Goal
 
@@ -14,7 +14,7 @@ _List tasks in dependency order. Identify the earliest useful end-to-end check o
 
 | Task | Approved clauses | Review question | Depends on |
 | --- | --- | --- | --- |
-| [T1 — <name>](design/T1.md) | <Rn and clauses> | <single question> | <task IDs or None> |
+| [T1 — <name>](T1.md) | <Rn and clauses> | <single question> | <task IDs or None> |
 
 ## Integration
 

@@ -3,7 +3,7 @@
 - **Objective:** _One observable outcome._
 - **Review question:** _What must the evidence prove?_
 - **Coverage:** [Rn](<absolute spec path with section anchor>) — _clauses owned; repeat for each Rn._
-- **Design:** [Design index](../design.md)
+- **Design:** [Design index](design.md)
 - **Target repo:** `<absolute path>`
 - **Depends on:** `<task IDs or None>`
 

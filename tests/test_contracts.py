@@ -116,7 +116,8 @@ class SpecRevision(unittest.TestCase):
         folder = tempfile.TemporaryDirectory(prefix='spec revision ')
         self.addCleanup(folder.cleanup)
         self.dir = Path(folder.name)
-        self.design(self.dir, self.spec('spec-invite-1.md'))
+        self.plan = self.dir / 'design-invite-1'
+        self.design(self.plan, self.spec('spec-invite-1.md'))
 
     def spec(self, name):
         path = self.dir / name
@@ -124,13 +125,13 @@ class SpecRevision(unittest.TestCase):
         return path
 
     def design(self, folder, spec, extra=''):
-        (folder / 'design').mkdir(parents=True, exist_ok=True)
+        folder.mkdir(parents=True, exist_ok=True)
         (folder / 'design.md').write_text(f'# Invite\n\n- **Spec:** `{spec}`\n{extra}\n## Goal\n')
-        (folder / 'design/T1.md').write_text(
-            '# T1\n\n- **Design:** [Design index](../design.md)\n\n## Task Scope\n')
+        template = SKILLS / 'flow/cartographer/references/task-handoff-template.md'
+        (folder / 'T1.md').write_text(template.read_text())
 
     def check(self, code, folder=None):
-        handoff = (folder or self.dir) / 'design/T1.md'
+        handoff = (folder or self.plan) / 'T1.md'
         result = subprocess.run(['bash', str(REVISION), str(handoff)], capture_output=True, text=True)
         self.assertEqual(result.returncode, code, result.stdout + result.stderr)
         return result.stdout
@@ -139,18 +140,21 @@ class SpecRevision(unittest.TestCase):
         self.assertIn('ALLOWED', self.check(0))
 
     def test_latest_design_with_older_revisions(self):
-        self.design(self.dir, self.spec('spec-invite-2.md'))
-        self.assertIn('matches spec revision 2', self.check(0))
+        current = self.dir / 'design-invite-2'
+        self.design(current, self.spec('spec-invite-2.md'))
+        self.assertIn('matches spec revision 2', self.check(0, current))
+        self.assertIn('design is for spec revision 1', self.check(3))
 
     def test_similarly_named_spec(self):
         self.spec('spec-invite-list-7.md')
         self.check(0)
 
     def test_windows_files(self):
-        self.design(self.dir, self.spec('spec-invite-2.md'))
-        for file in (self.dir / 'design.md', self.dir / 'design/T1.md'):
+        current = self.dir / 'design-invite-2'
+        self.design(current, self.spec('spec-invite-2.md'))
+        for file in (current / 'design.md', current / 'T1.md'):
             file.write_bytes(file.read_bytes().replace(b'\n', b'\r\n'))
-        self.check(0)
+        self.check(0, current)
 
     def test_revised_spec_asks(self):
         self.spec('spec-invite-9.md')
@@ -160,26 +164,30 @@ class SpecRevision(unittest.TestCase):
         self.assertIn(f'Spec: {latest}\n', output)
 
     def test_spec_with_another_name(self):
-        for name, newer in (('party.md', 'spec-party-2.md'), ('spec-picnic.md', 'spec-picnic-2.md')):
-            self.design(self.dir, self.spec(name))
-            self.check(0)
-            latest = self.spec(newer)
-            self.assertIn(f'Spec: {latest}\n', self.check(3))
+        for feature, name in (('party', 'party.md'), ('picnic', 'spec-picnic.md')):
+            plan = self.dir / f'design-{feature}-1'
+            self.design(plan, self.spec(name))
+            self.check(0, plan)
+            latest = self.spec(f'spec-{feature}-2.md')
+            self.assertIn(f'Spec: {latest}\n', self.check(3, plan))
 
     def test_missing_spec(self):
         (self.dir / 'spec-invite-1.md').unlink()
         self.assertIn('cannot read file', self.check(2))
 
     def test_moved_design(self):
-        self.design(self.dir / 'plans', self.dir / 'spec-invite-1.md')
-        self.check(0, self.dir / 'plans')
+        moved = self.dir / 'plans' / self.plan.name
+        self.design(moved, self.dir / 'spec-invite-1.md')
+        self.check(0, moved)
 
     def test_pending_design(self):
-        self.design(self.dir, self.dir / 'spec-invite-1.md', '- **Approval:** pending\n')
-        self.assertIn('awaits approval', self.check(1))
-        self.spec('spec-invite-2.md')
-        self.check(1)
+        pending = self.dir / 'design-invite-2'
+        self.design(pending, self.spec('spec-invite-2.md'), '- **Approval:** pending\n')
+        self.assertIn('awaits approval', self.check(1, pending))
+        self.assertIn('design is for spec revision 1', self.check(3))
+        self.spec('spec-invite-3.md')
+        self.check(1, pending)
 
     def test_interrupted_replacement(self):
-        (self.dir / 'design.md').unlink()
+        (self.plan / 'design.md').unlink()
         self.assertIn('design.md', self.check(2))

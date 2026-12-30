@@ -1,23 +1,22 @@
 # Redesign from a revised spec
 
-Only one approved design may be available at any moment: leave the earlier
-design unchanged until the user approves the new one, whether or not its tasks
-have been implemented.
+Keep every earlier revision intact, including its handoffs and run records.
+Work only in the current `design-<feature>-<revision>/` directory.
 
-**Find the earlier design:** an index or review map whose `Spec` is any revision
-of this spec: same directory and `<requirements>`, or an older file named
-`<requirements>` or `spec-<requirements>` without a revision. Ignore staged redesigns (everything
-under a `<stem>-redesign/` directory, even a map without an index). If the output
-path has none, ask whether one exists elsewhere. Make its index's directory the
-output path or, for a map alone, the parent of the map's
-directory. If that index is already at the spec's current revision, skip this
-file and work directly in the output path without approval. If no earlier design
-exists anywhere, keep the output path; the new design still needs staging and
-approval.
+**Resume first:** If the current index is approved, skip this file. If it is
+pending, resume review and approval, not implementation. Continue an unfinished
+survey from the current review map.
 
-**Design and stage:**
+**Find the earlier design:** Among sibling design directories, use the highest
+lower revision with an approved index. Match the index's `Spec` by spec
+directory and feature, not by folder name alone. An unversioned spec counts
+as revision 1. Ignore pending indexes. If no approved index matches, look for
+an earlier survey map without an index, then ask whether a design exists
+elsewhere. Without a predecessor, still require approval.
 
-1. Run both phases again from the revised spec, with these changes to Phase 1:
+**Design and review:**
+
+1. Survey the revised spec as in Phase 1, with these changes:
    - **Explore afresh.** Do not give the earlier design to `pathfinder` or reuse
      its findings; the repo may have changed too.
    - **Sort the earlier decisions**, from the earlier map, index and handoffs. One
@@ -30,31 +29,20 @@ approval.
      attribution. Don't ask for blanket reconfirmation. Drop obsolete ones.
      Apply Phase 1 to affected and new choices; when asking, explain what
      changed and what the user chose before.
-
-   In Phase 2 write every task anew from the updated map; don't copy earlier
-   handoffs.
-2. Write everything, including the review map, under `<stem>-redesign/` in the
-   output path, where `<stem>` is the earlier index's name without `.md` or the
-   one Phase 1 would choose. Keep the final relative names, such as
-   `design-redesign/design/T1.md`. Replace files staged earlier for this spec,
-   except an unfinished survey map at the same revision, which you continue;
-   if the directory belongs to another spec, use an unused name.
-3. Add `- **Approval:** pending` below the index's `Spec`.
-4. Run the independent review on the staged files. Once it passes, show the
-   staged index path, every task and the shared decisions, then ask one
-   question: approve the complete new design?
+2. In Phase 2 create `design.md` with `- **Approval:** pending` below `Spec`
+   before writing any `Tn.md`. Write every task anew from the updated map;
+   don't copy earlier handoffs. Keep the marker through all edits and reviews.
+3. Once Phase 2's independent review passes, show the index path, every task
+   and the shared decisions, then ask: approve the complete new design?
 
 **Then follow the answer:**
 
-- **Approved:** find the spec's highest revision again. If it differs from the
-  staged one, install nothing, remove the staging directory, say what changed and start
-  again from **Check** in the main skill. Otherwise install in this order, so an
-  interruption leaves no runnable task: remove the earlier index, then its `T*.md` files and
-  review map; move the staged handoffs and map into place; write the index last,
-  without the pending line; remove the staging directory. Report the absolute
-  index path and handoff links. Direct implementation to `overseer`, even for
-  one task, and stop without implementing.
-- **Changes requested:** edit the staged files, review again if a binding
+- **Approved:** check the highest spec revision again. If it changed, leave
+  this design pending, say what changed and restart at **Check** in the main
+  skill. Otherwise remove only the pending line. Report the absolute index
+  path and handoff links. Direct implementation to `overseer`, even for one
+  task, and stop without implementing.
+- **Changes requested:** edit this revision, review again if a binding
   section changed, then ask again.
-- **Rejected:** remove the staging directory and leave the earlier design as it
-  is. Say `overseer` will ask before running tasks from the earlier design.
+- **Rejected:** remove only this revision's pending handoffs, map and index,
+  then its directory if empty. `overseer` will ask before running older tasks.

@@ -9,6 +9,8 @@
 
 Start with `harbinger` for something new, or `alchemist` to discuss a change based on an existing repo's architecture. Both write a spec for `cartographer`.
 
+`cartographer` keeps `design.md`, `review-map.md` and task handoffs (`T1.md`, `T2.md`, …) together in `design-<feature>-<revision>/`. For example, `spec-weekend-reminder-2.md` gets `design-weekend-reminder-2/` without replacing `design-weekend-reminder-1/`. `overseer` blocks pending designs and asks before running an older revision.
+
 Use `overseer` to run any approved implementation: pass one `Tn.md`, selected task IDs and their design index, or the index alone for all tasks. `overseer` dispatches `artificer` workers, sends each commit to an independent `inquisitor` reviewer, then lands passing commits on a local integration branch. Do not invoke `artificer` directly. `inquisitor` can still review an existing changeset on its own.
 
 ## Requirements

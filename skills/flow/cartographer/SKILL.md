@@ -24,13 +24,20 @@ and IDs unchanged.
 ## Confirm the spec
 
 Do not change code or the spec. Record the invoking directory as an absolute
-output path now; write all outputs there even after changing directories.
+path now, before changing directories.
 Locate the approved spec by user path, then unique workspace match. Each
 revision is its own file, `spec-<requirements>-<revision>.md`; use the highest one
 in that directory and its absolute path, and say so if the user named an older
 one. A spec with another name counts as revision 1. The user is responsible for
 its readiness. Fix the revision to design from when starting, or when restarting
 after a revision.
+
+Keep each revision in `design-<feature>-<revision>/` under the invoking
+directory. For `spec-<feature>-<revision>.md`, replace `spec-` with `design-`
+and drop `.md`. For other names, strip the extension and any leading `spec-`,
+then use revision 1. Never overwrite another revision. Reuse a nonempty
+directory only if its index or map identifies the same absolute `Spec` path;
+otherwise stop and report the collision.
 
 A spec problem is an approved requirement that is unworkable or contradictory,
 an unclear problem, goal or scope, or a need to add, change or waive a
@@ -66,9 +73,7 @@ location or the current repo.
 
 ## Phase 1: Survey with the user
 
-**Map:** Keep findings in `design/review-map.md` in the output path. If
-`design.md` or `design/` there belongs to another feature, use an unused
-`<stem>.md` and `<stem>/` for the whole design instead. Start the map with
+**Map:** Keep findings in `review-map.md` in the design directory. Start with
 `- **Spec:** <absolute spec path>`, then the repo revision if known, findings by Rn with `path:line` citations and symbols,
 **Open questions** and **Decisions**. Update it after every answer. If a map for
 this spec and revision exists without an index, continue from it without

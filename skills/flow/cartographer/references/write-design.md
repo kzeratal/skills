@@ -26,9 +26,9 @@ needing more evidence.
 
 ## Write and verify
 
-In the output path, use the [index](design-doc-template.md) for `design.md` and
-[handoff](task-handoff-template.md) for each `design/Tn.md`, or the stem chosen
-for the review map. Fill them in the user's language, keeping their headings and
+Beside `review-map.md`, use the [index](design-doc-template.md) for `design.md`
+and [handoff](task-handoff-template.md) for each `Tn.md`.
+Fill them in the user's language, keeping their headings and
 field labels in English. Carry the map's shared decisions into the index's **Resolved
 Decisions** and single-task ones into that handoff. Link index and handoffs both
 ways with relative paths. In the index's `Spec`, link the revision the design was
@@ -37,6 +37,7 @@ Define shared contracts once in the index. State each rule in a binding section
 or link directly to its definition.
 
 Run [independent review](review.md) with a fresh reviewer, not the
-Pathfinder subagent. Only after it passes, report the absolute index path and
-handoff links. Direct implementation requests to `overseer` with the index or
-selected handoffs, even for one task. Stop without implementing.
+Pathfinder subagent. After it passes, return a pending design to
+[Redesign](redesign.md) for approval. Otherwise report the absolute index path
+and handoff links. Direct implementation requests to `overseer` with the index
+or selected handoffs, even for one task. Stop without implementing.
