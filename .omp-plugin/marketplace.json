@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "skills",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": { "name": "kzeratal" },
       "description": "Agent skills for delivering code and maintaining reusable workflows.",
       "source": "./",
