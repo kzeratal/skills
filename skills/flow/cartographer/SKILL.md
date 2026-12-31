@@ -79,12 +79,22 @@ location or the current repo.
 this spec and revision exists without an index, continue from it without
 repeating settled questions.
 
-**Survey:** Dispatch `pathfinder` with `agent: scout`, the target repo, approved
-spec path and Rn IDs. If `scout` is unavailable, use `pathfinder` inline.
-Request a concise trace per Rn: triggers, affected callers, rules, failure
-policies, observable results, stored data, public interfaces and issues the
-change relies on or risks worsening. Verify what you rely on. Briefly explain
-what exists and what it means for the spec.
+**Survey:** Delegate code search to `pathfinder` with `agent: scout`. If
+`scout` is unavailable, use `pathfinder` inline.
+
+- Split the survey by files or directories, not by Rn. Give each file one
+  owner, including shared code and tests. Tell each scout its boundaries,
+  the target repo, approved spec path and relevant Rn IDs. Use Rn for coverage:
+  one owner reports on every requirement touching its files.
+- Request concise, verified traces per Rn: triggers, affected callers, rules,
+  failure policies, observable results, stored data, public interfaces and
+  issues the change relies on or risks worsening.
+- Don't search or read delegated code while scouts work. Merge their cited
+  findings by Rn in the map; don't repeat the survey to verify it. Only
+  inspect the narrowest relevant source for a gap, conflict or design
+  decision the findings can't resolve.
+
+Briefly explain what exists and what it means for the spec.
 
 **Before opening a question, in this order:**
 
