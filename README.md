@@ -28,10 +28,16 @@ Remove any previous manual installation of these skills first to avoid duplicate
 omp plugin marketplace add kzeratal/skills
 omp plugin install skills@jimmy-kao
 
-# Upgrade
+# Upgrade in the current profile
 omp plugin marketplace update jimmy-kao
 omp plugin upgrade skills@jimmy-kao
+
+# Upgrade in the default profile and every named profile (requires jq)
+./scripts/upgrade-skills.sh
 ```
+
+The script skips profiles without a user-scope installation. If an upgrade fails,
+it continues with the remaining profiles and exits nonzero.
 
 Run `/reload-plugins` in an open session, or start a new one.
 
