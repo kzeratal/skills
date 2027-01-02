@@ -126,6 +126,26 @@ running or ready, run each distinct Verification command once on the
 integration tip. Send a failure to the implementer of the task that caused
 it, in a new worktree, as a new commit that is reviewed and landed the same way.
 
+## Whole-design audit
+
+Only when **every task in the index** has landed, including earlier selections,
+verify all indexed handoffs together in Finish. After all checks pass, dispatch
+one fresh `agent: auditor` for the whole design, never per task. Leave model
+and effort to the profile. On resume, reuse an existing PASS only for the same
+base, tip, spec revision, design and handoffs. Never duplicate a live audit.
+
+Supply absolute repo, integration worktree, spec and index paths, all handoffs,
+any accepted revision pair, base and tip SHAs, the complete base-to-tip diff
+(as a readable artifact), and final check evidence. Record the auditor, tip,
+verdict and findings in the run record.
+
+- `CHANGES REQUIRED`: route each defect through the Finish failure path as a
+  reviewed fix commit. Recheck the integration and audit the new tip. Hold
+  after three consecutive change requests or if ownership is unclear.
+- `BLOCKED` or unavailable auditor: supply missing evidence if possible;
+  otherwise hold integration. Never substitute a task review for the audit.
+
 Report the integration branch and tip, each task's commit and verdict, final
-check results, every error and how it ended, held tasks with their questions,
-and any **not releasable** state that remains. Give the command to merge the branch, but don't run it.
+checks, audit status (pending for partial runs), errors and resolutions, held
+questions and any **not releasable** state. Give the merge command only for
+a verified, releasable tip with audit PASS. Never run it.

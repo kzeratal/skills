@@ -13,6 +13,8 @@ Start with `harbinger` for something new, or `alchemist` to discuss a change bas
 
 Use `overseer` to run any approved implementation: pass one `Tn.md`, selected task IDs and their design index, or the index alone for all tasks. `overseer` dispatches `artificer` workers, sends each commit to an independent `inquisitor` reviewer, then lands passing commits on a local integration branch. Do not invoke `artificer` directly. `inquisitor` can still review an existing changeset on its own.
 
+Once every indexed task has landed and integration checks pass, `overseer` dispatches the bundled read-only `auditor` for the complete spec. Assign the `design` model role in OMP for this agent. Partial runs keep their task reviews but defer the audit and merge recommendation.
+
 `alchemist` and `cartographer` use the `scout` agent for `pathfinder` surveys. Direct `pathfinder` requests and surveys without an available `scout` run in the current session.
 
 ## Requirements
